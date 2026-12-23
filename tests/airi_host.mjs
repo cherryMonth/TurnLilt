@@ -59,6 +59,7 @@ async function main() {
                 'Access-Control-Request-Headers': json ? 'authorization,content-type' : 'authorization',
             },
         });
+        phase = path + ' preflight';
         status = options.status;
         check(options.ok && options.headers.get('access-control-allow-origin') === origin);
         const allowed = options.headers.get('access-control-allow-headers')?.toLowerCase().split(/,\s*/);
@@ -70,6 +71,7 @@ async function main() {
         const headers = { Origin: origin, Authorization: 'Bearer ' + token };
         if (json) headers['Content-Type'] = 'application/json';
         const response = await fetch(base + path, { method, body, headers, signal, redirect: 'error' });
+        phase = path;
         status = response.status;
         check(response.ok && response.headers.get('access-control-allow-origin') === origin);
         return response;
@@ -83,11 +85,17 @@ async function main() {
     form.set('file', new File([bytes.subarray(line + 1)], 'recording.wav', { type: 'audio/wav' }));
     form.set('response_format', 'verbose_json');
     form.append('timestamp_granularities[]', 'segment');
-    const result = await (await request('audio/transcriptions', 'POST', form)).json();
-    check(typeof result.text === 'string' && result.text.trim().length > 0);
-
     const body = JSON.stringify({ model: 'turnlilt-tts', voice: 'alloy', input: '你好。', speed: 1 });
-    const speech = await request('audio/speech', 'POST', body, true);
+    const [speech, transcript] = await Promise.all([
+        request('audio/speech', 'POST', body, true),
+        request('audio/transcriptions', 'POST', form),
+    ]);
+    phase = 'transcript';
+    status = transcript.status;
+    const result = await transcript.json();
+    check(typeof result.text === 'string' && result.text.trim().length > 0);
+    phase = 'wave';
+    status = speech.status;
     check(speech.headers.get('content-type')?.split(';')[0] === 'audio/wav');
     checkWave(Buffer.from(await speech.arrayBuffer()));
 }

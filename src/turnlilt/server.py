@@ -50,8 +50,13 @@ def create_app(
     # Only a separately enabled AIRI listener can opt into that origin.
     if origin is not None and not (airi and origin == "null"):
         check_origin(origin)
+    # AIRI may submit a new utterance while the previous response is rendering.
+    # Each local instance lazily loads only the model for its own direction.
+    separate_speech = airi and backend is None
     backend = backend if backend is not None else LocalVoice()
+    speech_backend = LocalVoice() if separate_speech else backend
     busy = asyncio.Lock()
+    speech_busy = asyncio.Lock() if separate_speech else busy
     sockets = set()
 
     def allowed(value):
@@ -99,7 +104,7 @@ def create_app(
             response.headers["Vary"] = "Origin"
 
     async def health(request):
-        return web.json_response({"api": 1, "busy": busy.locked()})
+        return web.json_response({"api": 1, "busy": busy.locked() or speech_busy.locked()})
 
     async def transcribe(request):
         if request.headers.get("X-TurnLilt-Consent") != "1":
@@ -175,7 +180,11 @@ def create_app(
             await ws.close(code=1001)
 
     async def cleanup(app):
-        await backend.close()
+        try:
+            await backend.close()
+        finally:
+            if separate_speech:
+                await speech_backend.close()
 
     app = web.Application(
         middlewares=[guard], client_max_size=MAX_BYTES + 1,
@@ -188,7 +197,7 @@ def create_app(
     if airi:
         from .airi import register
 
-        register(app, backend, busy)
+        register(app, backend, busy, speech_backend, speech_busy)
         return app
     app.router.add_post("/v1/transcribe", transcribe)
     app.router.add_post("/v1/speech", speech)

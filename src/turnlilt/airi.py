@@ -68,7 +68,13 @@ async def _read_clip(request: web.Request) -> bytes:
     return fields["file"]
 
 
-def register(app: web.Application, backend: VoiceBackend, busy: asyncio.Lock) -> None:
+def register(
+    app: web.Application,
+    backend: VoiceBackend,
+    busy: asyncio.Lock,
+    speech_backend: VoiceBackend,
+    speech_busy: asyncio.Lock,
+) -> None:
     async def models(request):
         return web.json_response({"object": "list", "data": [
             {"id": name, "object": "model", "owned_by": "turnlilt", "created": 0}
@@ -115,10 +121,10 @@ def register(app: web.Application, backend: VoiceBackend, busy: asyncio.Lock) ->
         if (body.get("response_format", "wav") != "wav" or body.get("voice", "alloy") != "alloy"
                 or body.get("speed", 1) != 1 or isinstance(body.get("speed"), bool)):
             return _error("expected_alloy_wav_speed_1", 400)
-        if busy.locked():
+        if speech_busy.locked():
             return _error("busy", 409)
-        async with busy:
-            audio = await backend.synthesize(text)
+        async with speech_busy:
+            audio = await speech_backend.synthesize(text)
         return web.Response(body=audio, content_type="audio/wav")
 
     app.router.add_get("/v1/models", models)

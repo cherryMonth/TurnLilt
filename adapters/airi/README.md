@@ -39,8 +39,8 @@ python -m turnlilt airi --origin http://localhost:5173
 | `POST /v1/audio/speech` | JSON 的 model、input 和 voice，最多 180 字符，返回 48 kHz 双声道 WAV |
 | `GET /v1/health` | 本机令牌验证及忙闲状态 |
 
-所有请求都使用 Bearer 认证。服务只允许一项推理在途，忙时返回 409。AIRI 的 verbose_json 路径使用 text 回退，没有伪造分段、时间戳或置信度。可接受 language、temperature、prompt 字段，本地固定模型不会使用这些提示。没有自动改用其他服务。普通 `turnlilt serve` 和专用 `turnlilt airi` 的路由分开，避免改变其他宿主的授权协议。
+所有请求都使用 Bearer 认证。本地服务允许同时转写一段录音并合成一句话。合成期间提交新录音不需要等待合成结束。同一方向的第二个请求返回 409，不排队。任一方向有任务时 health 的 busy 为真。新转写不会自动停止旧音频，暂停与丢弃过期回复仍由 AIRI 处理。AIRI 的 verbose_json 路径使用 text 回退，没有伪造分段、时间戳或置信度。可接受 language、temperature、prompt 字段，本地固定模型不会使用这些提示。没有自动改用其他服务。普通 `turnlilt serve` 和专用 `turnlilt airi` 的路由分开，避免改变其他宿主的授权协议。
 
 这条路径按 AIRI v0.16.2 的[转写提供方](https://github.com/moeru-ai/airi/blob/v0.16.2/packages/provider-inference/src/providers/cloud/openai-audio/index.ts#L234-L270)、[Hearing 的 WAV 编码](https://github.com/moeru-ai/airi/blob/v0.16.2/packages/stage-ui/src/stores/modules/hearing.ts)、[语音配置](https://github.com/moeru-ai/airi/blob/v0.16.2/packages/stage-pages/src/pages/settings/providers/speech/openai-compatible-audio-speech.vue)与 [xsAI 表单](https://github.com/moeru-ai/xsai/blob/v0.5.1/packages/generate-transcription/src/index.ts)实现。AIRI 这一提供方只在段末发文件，不会收到听澜的增量字幕、自然打断和暂停事件。接这些事件须另用[实时协议](../../docs/api.md#websocket)。
 
-[协议检查](../../tests/test_airi.py)覆盖分离的路由、输入格式、限长与并发。[本机联测](../../tests/test_airi_host.py)以 Node 的 File 和 FormData 模拟宿主，通过回环 HTTP 调用真实模型。它不覆盖 AIRI 桌面界面、真实设备、宿主播放与系统权限。
+[协议检查](../../tests/test_airi.py)覆盖分离的路由、输入格式、限长与并发。[本机联测](../../tests/test_airi_host.py)以 Node 的 File 和 FormData 模拟宿主，通过回环 HTTP 同时请求真实转写与合成模型。它不覆盖 AIRI 桌面界面、真实设备、宿主播放与系统权限。

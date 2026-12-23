@@ -131,7 +131,52 @@ def test_airi_audio_validation_before_inference():
     asyncio.run(check())
 
 
-def test_airi_shares_one_slot_and_releases_it():
+def test_airi_keeps_listening_during_synthesis(monkeypatch):
+    from turnlilt import server
+
+    async def check():
+        token = secrets.token_urlsafe()
+        headers = {"Authorization": "Bearer " + token}
+        body = {"model": "turnlilt-tts", "input": "你好"}
+        started, release = asyncio.Event(), asyncio.Event()
+        engines = []
+
+        class SlowSpeech(Voice):
+            def __init__(self):
+                super().__init__()
+                engines.append(self)
+
+            async def synthesize(self, text):
+                started.set()
+                await release.wait()
+                return await super().synthesize(text)
+
+        monkeypatch.setattr(server, "LocalVoice", SlowSpeech)
+        async with TestClient(TestServer(create_app(token, airi=True))) as client:
+            async def busy():
+                response = await client.get("/v1/health", headers=headers)
+                return (await response.json())["busy"]
+
+            assert not await busy()
+            speak = asyncio.create_task(client.post(TTS, json=body, headers=headers))
+            try:
+                await asyncio.wait_for(started.wait(), 2)
+                assert await busy()
+                assert (await client.post(TTS, json=body, headers=headers)).status == 409
+                heard = await asyncio.wait_for(client.post(ASR, data=form(), headers=headers), 2)
+                assert heard.status == 200 and (await heard.json())["text"] == "往右"
+                assert not speak.done() and await busy()
+            finally:
+                release.set()
+                spoken = await speak
+            assert spoken.status == 200 and await spoken.read() == b"RIFF"
+            assert not await busy()
+        assert len(engines) == 2 and all(engine.closed for engine in engines)
+
+    asyncio.run(check())
+
+
+def test_airi_injected_backend_shares_one_slot_and_releases_it():
     async def check():
         token = secrets.token_urlsafe()
         voice = Voice()
