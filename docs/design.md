@@ -36,9 +36,10 @@ flowchart LR
 | 执行位置 | 所有权和交接 |
 | --- | --- |
 | 宿主或浏览器 | 管理录音、提交和音轨标识。演示页的 AudioWorklet 发送 16 kHz 单声道 PCM16LE，每 512 个采样点一包，约 32 ms。 [采集](../src/turnlilt/demo/web/capture.js) · [分包](../src/turnlilt/demo/web/pcm-tap.js) |
-| aiohttp 事件循环 | 持有已认证连接、当前收音尝试和回调。一个推理 HTTP 请求或一整条已认证的实时连接占用同一个槽位，即使连接暂未收音。转入实时连接前释放闲置的整句模型。 [服务入口](../src/turnlilt/server.py) · [连接生命周期](../src/turnlilt/stream.py) |
+| aiohttp 事件循环 | 持有已认证连接、当前收音尝试和回调。普通服务中，一个推理 HTTP 请求或一整条已认证的实时连接占用同一个槽位，即使连接暂未收音。转入实时连接前释放闲置的整句模型。 [服务入口](../src/turnlilt/server.py) · [连接生命周期](../src/turnlilt/stream.py) |
+| AIRI 专用服务 | 本地转写与合成各使用一个独立后端，按需加载对应模型。合成时允许提交一段新录音。同一方向的第二个请求返回 409。调用方注入单个共享后端时仍然串行处理。[接入说明](../adapters/airi/README.md) |
 | Pipecat 异步任务 | `PipelineWorker` 接收帧，负责音频分段、转写帧流转、话轮处理和逐段复核队列。每次收音有独立的会话和从 1 起算的 `turn`。听澜把回调绑到触发它的会话和话轮。 [会话](../src/turnlilt/engine.py) · [处理器接线](../src/turnlilt/binding.py) |
-| 工作线程与独立子进程 | 模型预热、主识别、复核调用和合成中的阻塞工作通过 `asyncio.to_thread` 等方式交给工作线程。整句路径串行，实时主识别与逐段复核可以重叠。独立复核子进程通过匿名管道串行接收浮点采样、返回 UTF-8 文本，可单独终止和回收。 [整句后端](../src/turnlilt/api.py) · [复核进程](../src/turnlilt/review_worker.py) |
+| 工作线程与独立子进程 | 模型预热、主识别、复核调用和合成中的阻塞工作通过 `asyncio.to_thread` 等方式交给工作线程。每个整句后端内部串行，实时主识别与逐段复核可以重叠。实时 X-ASR 按 32 ms 包处理，给主识别器配置 1 个推理线程。AIRI 等宿主一次送入完整录音，整句后端保留 3 个推理线程。两者都不限制宿主或其他模型的总线程数。[线程数对照](../benchmarks/results/stream-threads/README.md)独立复核子进程通过匿名管道串行接收浮点采样、返回 UTF-8 文本，可单独终止和回收。 [整句后端](../src/turnlilt/api.py) · [复核进程](../src/turnlilt/review_worker.py) |
 
 通用服务使用 `/v1/stream`，演示页经自己的本地入口使用同一套 `Connection`。已分段接口使用 `/v1/transcribe` 或进程内 `VoiceBackend`。要换整句实现，可注入新的 `VoiceBackend`。要换实时识别器，还须适配增量解码、句末收尾和分数，并复验话轮和停止路径。 [服务入口](../src/turnlilt/server.py) · [演示入口](../src/turnlilt/demo/server.py) · [接口契约](api.md)
 

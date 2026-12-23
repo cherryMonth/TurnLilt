@@ -88,6 +88,28 @@ async def send_segment(session):
         await session.push(packet)
 
 
+def test_realtime_and_batch_thread_budgets(monkeypatch):
+    from turnlilt import LocalVoice
+    from turnlilt.stream import Connection
+
+    loads = []
+
+    def prepare(key, threads):
+        loads.append((key, threads))
+        return object()
+
+    monkeypatch.setattr(binding, "prepare", prepare)
+    stream = Connection(ws=object())
+    batch = LocalVoice()
+    for voice in (stream.voice, SoloVoice(primary_threads=2), batch._get_engine()):
+        voice.prepare()
+        voice.prepare()
+    assert loads == [("x", 1), ("x", 2), ("x", 3)]
+    for invalid in (0, -1, True, 1.5):
+        with pytest.raises(ValueError):
+            SoloVoice(primary_threads=invalid)
+
+
 def test_consent_options_and_log_safe_frame():
     voice = SoloVoice()
     with pytest.raises(PermissionError):

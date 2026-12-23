@@ -2,6 +2,8 @@
 
 **从[本地语音基准 v1](baseline/README.md)开始。** 用同样的 45 条输入和 16 条游戏指令，对照 AIRI、Open-LLM-VTuber 和听澜。先看[分项成绩](results/baseline-v1/tables.md)，再看[关闭复核的服务事件与资源](results/baseline-v1/service.json)。后续优化沿用这套清单。
 
+首轮优化将实时 X-ASR 从 3 个推理线程减至 1 个。平均 CPU 明显下降，完整稿稍慢。详见[逐项复测与取舍](results/stream-threads/README.md)。
+
 ## 0.1.0 的整句识别与自动复核实验
 
 **选型建议**　已有分句器，想让虚拟主播听得更快，先保留 Open-LLM-VTuber 的默认 SenseVoice。需要在「嗯」之后续播、在「停」之后丢弃旧回复时，可以试接听澜的实时事件。自然对话仍受句尾等待、带噪误切和整段合成拖累。

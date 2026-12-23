@@ -1,0 +1,914 @@
+{
+  "primary_threads": 1,
+  "revision": "TurnLilt X-ASR source 420ffb1b1fc8870cce0d27ed1f0e0c2dab5be5b7b75199eff0389bc42fddb9d8",
+  "real": {
+    "signature": "6611664495a8a00bc2aeea53cadeec42feb486f9f283bfa7ccb2bb65ecb1961c",
+    "policy": "off",
+    "end_ms": 1088,
+    "resources": {
+      "duration_s": 312.948,
+      "tree_cpu_seconds": 66.609,
+      "tree_cpu_pct_machine": 0.67,
+      "rss_mean_mib": 457.2,
+      "rss_peak_sample_mib": 499.0
+    },
+    "columns": [
+      "id",
+      "errors",
+      "drafts",
+      "first_ms",
+      "first_done_ms",
+      "latency"
+    ],
+    "rows": [
+      [
+        "new048-0",
+        0,
+        1,
+        775.28,
+        1135.5,
+        1135.5
+      ],
+      [
+        "control2",
+        0,
+        0,
+        null,
+        null,
+        null
+      ],
+      [
+        "new020-0",
+        0,
+        1,
+        1162.78,
+        1226.86,
+        1226.86
+      ],
+      [
+        "new053-1",
+        0,
+        1,
+        712.54,
+        1249.57,
+        1249.57
+      ],
+      [
+        "new052-0",
+        0,
+        1,
+        1545.56,
+        1210.25,
+        1210.25
+      ],
+      [
+        "new021-1-noise",
+        0,
+        1,
+        755.59,
+        1159.97,
+        1159.97
+      ],
+      [
+        "new048-0-noise",
+        0,
+        1,
+        1031.65,
+        310.41,
+        310.41
+      ],
+      [
+        "new040-0",
+        0,
+        2,
+        1582.94,
+        -1776.12,
+        1099.34
+      ],
+      [
+        "new000-0",
+        0,
+        1,
+        822.3,
+        1173.06,
+        1173.06
+      ],
+      [
+        "new029-1-noise",
+        0,
+        1,
+        1428.06,
+        1112.71,
+        1112.71
+      ],
+      [
+        "new037-1-noise",
+        0,
+        1,
+        841.14,
+        780.81,
+        780.81
+      ],
+      [
+        "new037-1",
+        0,
+        1,
+        911.43,
+        901.19,
+        901.19
+      ],
+      [
+        "new008-0",
+        0,
+        1,
+        820.4,
+        1222.1,
+        1222.1
+      ],
+      [
+        "new013-1",
+        0,
+        1,
+        1500.16,
+        1228.7,
+        1228.7
+      ],
+      [
+        "new000-0-noise",
+        0,
+        1,
+        761.83,
+        1165.58,
+        1165.58
+      ],
+      [
+        "new041-0",
+        0,
+        2,
+        898.01,
+        -1570.67,
+        1121.21
+      ],
+      [
+        "control1",
+        0,
+        0,
+        null,
+        null,
+        null
+      ],
+      [
+        "new017-1",
+        0,
+        1,
+        808.96,
+        1172.09,
+        1172.09
+      ],
+      [
+        "new005-1-noise",
+        0,
+        1,
+        678.94,
+        1222.86,
+        1222.86
+      ],
+      [
+        "new024-0-noise",
+        0,
+        1,
+        867.24,
+        1129.17,
+        1129.17
+      ],
+      [
+        "new016-0-noise",
+        1,
+        1,
+        798.44,
+        1178.2,
+        1178.2
+      ],
+      [
+        "new028-0",
+        3,
+        1,
+        1119.19,
+        1057.17,
+        1057.17
+      ],
+      [
+        "new024-0",
+        0,
+        1,
+        962.13,
+        1165.76,
+        1165.76
+      ],
+      [
+        "new049-1",
+        0,
+        1,
+        870.75,
+        1174.69,
+        1174.69
+      ],
+      [
+        "control0",
+        0,
+        0,
+        null,
+        null,
+        null
+      ],
+      [
+        "new036-0",
+        0,
+        1,
+        1507.32,
+        1273.51,
+        1273.51
+      ],
+      [
+        "new021-1",
+        0,
+        1,
+        768.55,
+        1199.78,
+        1199.78
+      ],
+      [
+        "new045-0",
+        3,
+        2,
+        1511.84,
+        -2240.99,
+        1303.36
+      ],
+      [
+        "new033-1",
+        0,
+        1,
+        807.67,
+        1212.28,
+        1212.28
+      ],
+      [
+        "new008-0-noise",
+        0,
+        1,
+        776.16,
+        1192.32,
+        1192.32
+      ],
+      [
+        "new005-1",
+        0,
+        1,
+        1017.31,
+        1244.67,
+        1244.67
+      ],
+      [
+        "new016-0",
+        0,
+        1,
+        809.47,
+        1224.79,
+        1224.79
+      ],
+      [
+        "new012-0",
+        0,
+        1,
+        789.07,
+        1218.64,
+        1218.64
+      ],
+      [
+        "new044-0",
+        2,
+        2,
+        1031.8,
+        -1842.15,
+        1302.56
+      ],
+      [
+        "new032-0-noise",
+        0,
+        2,
+        767.43,
+        -2406.78,
+        1162.29
+      ],
+      [
+        "new045-0-noise",
+        3,
+        2,
+        753.14,
+        -2499.44,
+        1241.64
+      ],
+      [
+        "new029-1",
+        0,
+        1,
+        737.69,
+        1232.64,
+        1232.64
+      ],
+      [
+        "new032-0",
+        0,
+        1,
+        826.24,
+        1163.0,
+        1163.0
+      ],
+      [
+        "new053-1-noise",
+        0,
+        1,
+        1396.97,
+        1004.73,
+        1004.73
+      ],
+      [
+        "new001-1",
+        0,
+        1,
+        1109.39,
+        1173.63,
+        1173.63
+      ],
+      [
+        "new025-1",
+        0,
+        1,
+        775.02,
+        1192.24,
+        1192.24
+      ],
+      [
+        "new040-0-noise",
+        0,
+        2,
+        1587.58,
+        -2031.65,
+        1107.21
+      ],
+      [
+        "new013-1-noise",
+        0,
+        1,
+        1433.05,
+        1280.54,
+        1280.54
+      ],
+      [
+        "new004-0",
+        0,
+        1,
+        1511.8,
+        1238.05,
+        1238.05
+      ],
+      [
+        "new009-1",
+        0,
+        1,
+        1170.6,
+        1232.85,
+        1232.85
+      ]
+    ]
+  },
+  "game": {
+    "signature": "be11d429adb09b14fdde69682f17af544b5fe3ea31015e91982c099d8d919999",
+    "policy": "off",
+    "end_ms": 1088,
+    "resources": {
+      "duration_s": 89.445,
+      "tree_cpu_seconds": 20.219,
+      "tree_cpu_pct_machine": 0.71,
+      "rss_mean_mib": 429.8,
+      "rss_peak_sample_mib": 448.5
+    },
+    "columns": [
+      "id",
+      "errors",
+      "drafts",
+      "first_ms",
+      "first_done_ms",
+      "latency"
+    ],
+    "rows": [
+      [
+        "barge10-clean",
+        0,
+        1,
+        689.67,
+        1352.82,
+        1352.82
+      ],
+      [
+        "barge07-clean",
+        3,
+        1,
+        707.32,
+        1434.1,
+        1434.1
+      ],
+      [
+        "barge08-clean",
+        0,
+        1,
+        652.23,
+        1325.31,
+        1325.31
+      ],
+      [
+        "backchannel01-clean",
+        1,
+        1,
+        974.62,
+        1401.75,
+        1401.75
+      ],
+      [
+        "barge15-noisy",
+        1,
+        2,
+        604.9,
+        -1786.51,
+        1326.98
+      ],
+      [
+        "barge23-clean",
+        0,
+        1,
+        701.43,
+        1325.08,
+        1325.08
+      ],
+      [
+        "barge24-noisy",
+        0,
+        1,
+        646.42,
+        1327.53,
+        1327.53
+      ],
+      [
+        "backchannel05-clean",
+        0,
+        1,
+        938.05,
+        1339.06,
+        1339.06
+      ],
+      [
+        "barge01-clean",
+        1,
+        1,
+        661.58,
+        1347.24,
+        1347.24
+      ],
+      [
+        "barge03-noisy",
+        1,
+        1,
+        636.36,
+        1315.72,
+        1315.72
+      ],
+      [
+        "quiet05-clean",
+        0,
+        1,
+        661.7,
+        1354.96,
+        1354.96
+      ],
+      [
+        "barge14-clean",
+        2,
+        1,
+        652.4,
+        1354.74,
+        1354.74
+      ],
+      [
+        "barge20-noisy",
+        0,
+        1,
+        646.17,
+        1348.75,
+        1348.75
+      ],
+      [
+        "barge19-clean",
+        3,
+        1,
+        1383.15,
+        1394.3,
+        1394.3
+      ],
+      [
+        "barge02-clean",
+        0,
+        1,
+        658.55,
+        1346.75,
+        1346.75
+      ],
+      [
+        "backchannel06-clean",
+        0,
+        1,
+        939.4,
+        1331.3,
+        1331.3
+      ]
+    ]
+  },
+  "stream": {
+    "synthetic_sha256": "bd91b07ff3a3b9d4f5851975683616a18348394937c2eaa2ef8e13398ea091f0",
+    "settings": {
+      "mode": "manual",
+      "semantic": true,
+      "end_ms": 1088,
+      "interruption": "natural",
+      "review": false,
+      "policy": "off",
+      "rate": 1.0,
+      "packet_samples": 512,
+      "lead_ms": 320,
+      "tail_ms": 1810
+    },
+    "summary": {
+      "total": 16,
+      "attempted": 16,
+      "segmentation": {
+        "single": 15,
+        "split": 1
+      },
+      "draft": {
+        "complete_signal": 15
+      },
+      "review": {
+        "disabled": 15
+      },
+      "controls": {
+        "correct": 15,
+        "incorrect": 0,
+        "unscorable": 1,
+        "unexpected_interrupt": 0,
+        "unassigned_interrupt_signals": 0
+      },
+      "early_cut": 1,
+      "early_authorization": 0,
+      "unassigned": 0,
+      "timing_ms": {
+        "first_text_onset_ms": {
+          "n": 15,
+          "p50": 704.45,
+          "p95": 1391.56,
+          "max": 1391.56
+        },
+        "first_live_onset_ms": {
+          "n": 15,
+          "p50": 959.07,
+          "p95": 1391.56,
+          "max": 1391.56
+        },
+        "first_preview_onset_ms": {
+          "n": 9,
+          "p50": 670.03,
+          "p95": 715.86,
+          "max": 715.86
+        },
+        "draft_after_offset_ms": {
+          "n": 15,
+          "p50": 1358.25,
+          "p95": 1441.18,
+          "max": 1441.18
+        },
+        "review_after_draft_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "review_after_offset_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "pause_signal_onset_ms": {
+          "n": 15,
+          "p50": 278.76,
+          "p95": 306.81,
+          "max": 306.81
+        },
+        "interrupt_signal_onset_ms": {
+          "n": 12,
+          "p50": 2405.14,
+          "p95": 3800.68,
+          "max": 3800.68
+        }
+      }
+    },
+    "stop_ms": [
+      2.62,
+      2.1
+    ],
+    "samples": [
+      {
+        "id": "barge10-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 704.45,
+          "first_live_onset_ms": 964.27,
+          "first_preview_onset_ms": 704.45,
+          "draft_after_offset_ms": 1356.81,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 291.52,
+          "interrupt_signal_onset_ms": 1930.04
+        }
+      },
+      {
+        "id": "barge07-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 715.86,
+          "first_live_onset_ms": 1003.1,
+          "first_preview_onset_ms": 715.86,
+          "draft_after_offset_ms": 1441.18,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 306.81,
+          "interrupt_signal_onset_ms": 2426.49
+        }
+      },
+      {
+        "id": "barge08-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 973.64,
+          "first_live_onset_ms": 973.64,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": 1358.25,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 295.03,
+          "interrupt_signal_onset_ms": 2404.54
+        }
+      },
+      {
+        "id": "backchannel01-clean",
+        "expected_control": "resume",
+        "segmentation": "single",
+        "control": "resume",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 977.1,
+          "first_live_onset_ms": 977.1,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": 1410.48,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 302.9,
+          "interrupt_signal_onset_ms": null
+        }
+      },
+      {
+        "id": "barge15-noisy",
+        "expected_control": "interrupt",
+        "segmentation": "split",
+        "control": null,
+        "correct_control": null,
+        "timing_ms": {
+          "first_text_onset_ms": null,
+          "first_live_onset_ms": null,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": null,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": null,
+          "interrupt_signal_onset_ms": null
+        }
+      },
+      {
+        "id": "barge23-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 684.64,
+          "first_live_onset_ms": 971.66,
+          "first_preview_onset_ms": 684.64,
+          "draft_after_offset_ms": 1357.05,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 281.01,
+          "interrupt_signal_onset_ms": 2402.81
+        }
+      },
+      {
+        "id": "barge24-noisy",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 641.32,
+          "first_live_onset_ms": 913.48,
+          "first_preview_onset_ms": 641.32,
+          "draft_after_offset_ms": 1326.35,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 236.18,
+          "interrupt_signal_onset_ms": 3800.68
+        }
+      },
+      {
+        "id": "backchannel05-clean",
+        "expected_control": "resume",
+        "segmentation": "single",
+        "control": "resume",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 951.34,
+          "first_live_onset_ms": 951.34,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": 1381.73,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 261.71,
+          "interrupt_signal_onset_ms": null
+        }
+      },
+      {
+        "id": "barge01-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 651.08,
+          "first_live_onset_ms": 938.73,
+          "first_preview_onset_ms": 651.08,
+          "draft_after_offset_ms": 1355.01,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 260.18,
+          "interrupt_signal_onset_ms": 2383.32
+        }
+      },
+      {
+        "id": "barge03-noisy",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 640.24,
+          "first_live_onset_ms": 909.03,
+          "first_preview_onset_ms": 640.24,
+          "draft_after_offset_ms": 1343.52,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 231.8,
+          "interrupt_signal_onset_ms": 3309.26
+        }
+      },
+      {
+        "id": "quiet05-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 693.01,
+          "first_live_onset_ms": 983.45,
+          "first_preview_onset_ms": 693.01,
+          "draft_after_offset_ms": 1377.52,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 284.83,
+          "interrupt_signal_onset_ms": 1442.19
+        }
+      },
+      {
+        "id": "barge14-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 959.07,
+          "first_live_onset_ms": 959.07,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": 1362.29,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 294.93,
+          "interrupt_signal_onset_ms": 2405.73
+        }
+      },
+      {
+        "id": "barge20-noisy",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 604.9,
+          "first_live_onset_ms": 891.48,
+          "first_preview_onset_ms": 604.9,
+          "draft_after_offset_ms": 1388.78,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 211.5,
+          "interrupt_signal_onset_ms": 3771.1
+        }
+      },
+      {
+        "id": "barge19-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 1391.56,
+          "first_live_onset_ms": 1391.56,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": 1383.78,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 230.33,
+          "interrupt_signal_onset_ms": 3306.97
+        }
+      },
+      {
+        "id": "barge02-clean",
+        "expected_control": "interrupt",
+        "segmentation": "single",
+        "control": "interrupt",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 670.03,
+          "first_live_onset_ms": 953.08,
+          "first_preview_onset_ms": 670.03,
+          "draft_after_offset_ms": 1355.22,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 278.76,
+          "interrupt_signal_onset_ms": 1440.81
+        }
+      },
+      {
+        "id": "backchannel06-clean",
+        "expected_control": "resume",
+        "segmentation": "single",
+        "control": "resume",
+        "correct_control": true,
+        "timing_ms": {
+          "first_text_onset_ms": 930.57,
+          "first_live_onset_ms": 930.57,
+          "first_preview_onset_ms": null,
+          "draft_after_offset_ms": 1313.82,
+          "review_after_draft_ms": null,
+          "review_after_offset_ms": null,
+          "pause_signal_onset_ms": 252.41,
+          "interrupt_signal_onset_ms": null
+        }
+      }
+    ],
+    "resources": {
+      "duration_s": 93.317,
+      "tree_cpu_seconds": 26.375,
+      "tree_cpu_pct_machine": 0.88,
+      "rss_mean_mib": 429.0,
+      "rss_peak_sample_mib": 448.3,
+      "min_available_ram_mib": 16414.1,
+      "sample_count": 350,
+      "process_read_errors": 0,
+      "tree_vram_mib": null
+    }
+  }
+}

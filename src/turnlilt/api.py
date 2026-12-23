@@ -19,7 +19,7 @@ class Transcript:
 
 
 class VoiceBackend(Protocol):
-    """One server owns one backend. The host owns capture, consent and playback."""
+    """The server owns each backend. The host owns capture, consent and playback."""
 
     async def transcribe(self, pcm: bytes, *, consent: bool, review: Review = "off") -> Transcript: ...
     async def synthesize(self, text: str) -> bytes: ...
@@ -49,7 +49,8 @@ class LocalVoice:
         if self._engine is None:
             from .binding import SoloVoice
 
-            self._engine = SoloVoice()
+            # Complete clips arrive in a burst and keep their existing throughput setting.
+            self._engine = SoloVoice(primary_threads=3)
         return self._engine
 
     def _clip(self, pcm, policy):

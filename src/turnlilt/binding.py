@@ -377,7 +377,11 @@ class SoloSession(Session):
 class SoloVoice:
     """One local voice module per host client, with one active listening session."""
 
-    def __init__(self):
+    def __init__(self, *, primary_threads: int = 1):
+        # Keep streaming inference light between small, real-time packets.
+        if type(primary_threads) is not int or primary_threads < 1:
+            raise ValueError("Expected a positive primary thread count")
+        self._primary_threads = primary_threads
         self.primary = None
         self.checker = None
         self.tts = None
@@ -397,7 +401,7 @@ class SoloVoice:
             if self._closing:
                 raise RuntimeError("Voice module is closing")
             if self.primary is None:
-                self.primary = prepare("x", 3)
+                self.primary = prepare("x", self._primary_threads)
         if review:
             with self._review_lock:
                 if self._closing:

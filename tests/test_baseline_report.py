@@ -23,6 +23,34 @@ def candidate(suite):
     return run
 
 
+def test_single_thread_replay_preserves_per_clip_scores_and_controls():
+    data = json.loads((report.ARCHIVE.parent / "stream-threads" / "metrics.json").read_bytes())
+    for suite in ("real", "game"):
+        original = report.read_archive(suite)["x"]
+        run = data[suite]
+        archive = json.loads((report.ARCHIVE / f"{suite}.json").read_bytes())
+        assert run["signature"] == archive["signature"]
+        assert run["columns"] == archive["columns"]
+        run["rows"] = [
+            {**item, **dict(zip(run["columns"], counts, strict=True))}
+            for item, counts in zip(archive["inputs"], run["rows"], strict=True)
+        ]
+        report.validate(run, suite, archived=True)
+        for before, after in zip(original["rows"], run["rows"], strict=True):
+            for field in ("id", "errors", "drafts"):
+                assert before[field] == after[field]
+            assert report.single(before) == report.single(after)
+        assert run["resources"]["tree_cpu_pct_machine"] < original["resources"]["tree_cpu_pct_machine"]
+
+    service = json.loads((report.ARCHIVE / "service.json").read_bytes())
+    current, old = data["stream"], service["stream"]
+    assert current["synthetic_sha256"] == service["synthetic_sha256"]
+    assert current["settings"] == old["settings"]
+    for before, after in zip(old["samples"], current["samples"], strict=True):
+        for field in ("id", "expected_control", "segmentation", "control", "correct_control"):
+            assert before[field] == after[field]
+
+
 def test_rebuild_published_tables():
     assert report.render() + "\n" == (report.ARCHIVE / "tables.md").read_text(encoding="utf8")
     for suite, size in [("real", 45), ("game", 16)]:
