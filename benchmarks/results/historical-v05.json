@@ -1,0 +1,235 @@
+{
+  "scope": "Historical pre-extraction V05 replay, not a TurnLilt release measurement",
+  "source_report_sha256": "0c50e258d5d325a88eddb813234b88bcfbd2f70847aa4ca9f51b9b387700d143",
+  "runs": 7,
+  "unique_utterances": 16,
+  "seconds": {
+    "audio": 607.74,
+    "monitoring": 682.02,
+    "action_span": 627.3
+  },
+  "events": {
+    "authorized": 112,
+    "segment-stop": 112,
+    "draft": 112,
+    "review": 84,
+    "decision": 112,
+    "interrupt": 91,
+    "short-final": 21,
+    "end": 91
+  },
+  "latency_ms": {
+    "authorized": {
+      "n": 112,
+      "p50": 267.66,
+      "p95": 415.38,
+      "max": 424.16
+    },
+    "visible": {
+      "n": 112,
+      "p50": 696.54,
+      "p95": 1397.39,
+      "max": 1439.88
+    },
+    "live": {
+      "n": 112,
+      "p50": 956.75,
+      "p95": 1397.39,
+      "max": 1439.88
+    },
+    "interrupt": {
+      "n": 91,
+      "p50": 2396.1,
+      "p95": 3973.72,
+      "max": 3983.06
+    },
+    "draft": {
+      "n": 112,
+      "p50": 1360.22,
+      "p95": 1451.95,
+      "max": 1481.67
+    },
+    "review": {
+      "n": 84,
+      "p50": 1660.53,
+      "p95": 1980.45,
+      "max": 7470.06
+    },
+    "tts": {
+      "n": 14,
+      "p50": 2563.32,
+      "p95": 7456.92,
+      "max": 7456.92
+    }
+  },
+  "resources": {
+    "voice_cpu_pct": {
+      "n": 622,
+      "mean": 17.07,
+      "max": 42.78
+    },
+    "voice_rss_mib": {
+      "n": 622,
+      "mean": 3766.97,
+      "max": 4117.11
+    },
+    "system_cpu_pct": {
+      "n": 622,
+      "mean": 45.65,
+      "max": 67.7
+    },
+    "gpu_pct": {
+      "n": 622,
+      "mean": 73.57,
+      "max": 77.0
+    },
+    "gpu_mib": {
+      "n": 622,
+      "mean": 6988.0,
+      "max": 6988.0
+    }
+  },
+  "voice_vram_mib": null,
+  "per_round": [
+    {
+      "phase": "round1",
+      "prep_ms": 4948.91,
+      "stop_ms": 2.85,
+      "peak_pending": 2,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1367.6,
+        "p95": 1481.7,
+        "max": 1481.7
+      },
+      "review_ms": {
+        "median": 1650.3,
+        "p95": 7470.1,
+        "max": 7470.1
+      },
+      "first_review_ms": 7470.06
+    },
+    {
+      "phase": "round2",
+      "prep_ms": 110.17,
+      "stop_ms": 2.61,
+      "peak_pending": 1,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1354.3,
+        "p95": 1452.0,
+        "max": 1452.0
+      },
+      "review_ms": {
+        "median": 1683.8,
+        "p95": 1980.5,
+        "max": 1980.5
+      },
+      "first_review_ms": 1753.39
+    },
+    {
+      "phase": "round3",
+      "prep_ms": 31.17,
+      "stop_ms": 2.67,
+      "peak_pending": 1,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1349.4,
+        "p95": 1457.4,
+        "max": 1457.4
+      },
+      "review_ms": {
+        "median": 1702.2,
+        "p95": 1879.7,
+        "max": 1879.7
+      },
+      "first_review_ms": 1721.79
+    },
+    {
+      "phase": "round4",
+      "prep_ms": 33.28,
+      "stop_ms": 2.61,
+      "peak_pending": 1,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1343.0,
+        "p95": 1471.0,
+        "max": 1471.0
+      },
+      "review_ms": {
+        "median": 1668.8,
+        "p95": 5936.4,
+        "max": 5936.4
+      },
+      "first_review_ms": 5936.44
+    },
+    {
+      "phase": "round5",
+      "prep_ms": 37.11,
+      "stop_ms": 4.66,
+      "peak_pending": 1,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1375.7,
+        "p95": 1430.4,
+        "max": 1430.4
+      },
+      "review_ms": {
+        "median": 1657.3,
+        "p95": 1772.9,
+        "max": 1772.9
+      },
+      "first_review_ms": 1726.17
+    },
+    {
+      "phase": "round6",
+      "prep_ms": 31.66,
+      "stop_ms": 2.95,
+      "peak_pending": 1,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1359.5,
+        "p95": 1437.3,
+        "max": 1437.3
+      },
+      "review_ms": {
+        "median": 1674.4,
+        "p95": 5790.0,
+        "max": 5790.0
+      },
+      "first_review_ms": 5790.03
+    },
+    {
+      "phase": "round7",
+      "prep_ms": 31.47,
+      "stop_ms": 2.6,
+      "peak_pending": 1,
+      "remaining": 0,
+      "draft_ms": {
+        "median": 1371.8,
+        "p95": 1442.2,
+        "max": 1442.2
+      },
+      "review_ms": {
+        "median": 1637.0,
+        "p95": 1810.2,
+        "max": 1810.2
+      },
+      "first_review_ms": 1644.77
+    }
+  ],
+  "cancels": [
+    {
+      "phase": "cancel3",
+      "decision_to_stop_ms": 392.85,
+      "stop_ms": 4.55,
+      "remaining": 1
+    },
+    {
+      "phase": "cancel5",
+      "decision_to_stop_ms": 381.08,
+      "stop_ms": 5.31,
+      "remaining": 1
+    }
+  ]
+}

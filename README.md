@@ -2,7 +2,7 @@
 
 **给聊天应用和虚拟角色用的本地中英语音组件。** 你可以交给它一句录音，也可以一边说话一边接收字幕、断句和打断事件。识别、复核和合成在本机 CPU 上运行。选择角色、调用大模型、发送消息和实际播放由接入方负责。
 
-[快速启动](#快速启动) · [API v1](docs/api.md) · [设计原理](docs/design.md) · [模型准备](docs/models.md) · [测试](docs/testing.md) · [隐私与发布](docs/privacy.md)
+[基准测试](benchmarks/README.md) · [快速启动](#快速启动) · [API v1](docs/api.md) · [设计原理](docs/design.md) · [模型准备](docs/models.md) · [测试](docs/testing.md) · [隐私与发布](docs/privacy.md)
 
 ```mermaid
 flowchart LR
@@ -17,6 +17,22 @@ flowchart LR
     ASR -->|指定复核或分数不足| Q[Qwen3-ASR 复核稿]
     API -->|文字| M[MOSS 本地 WAV]
 ```
+
+## 基准测试
+
+TurnLilt 0.1.0，本机 i9-14900KF、32 GiB RAM，CPU 推理。用 42 条合成语音生成 84 份干净与带噪样本。下表为离线回放，未打开真人麦克风或运行游戏。
+
+| 测量 | 结果 | 条件 |
+| --- | --- | --- |
+| [停声到完整初稿](benchmarks/results/stream.json) | P50 **1.336 秒**，P95 **1.409 秒** | 16 句中 15 句完整，1 句带噪改口被拆开 |
+| [起声到暂停信号](benchmarks/results/stream.json) | P50 **272.5 ms** | 12 次打断、3 次附和符合预期，1 次多切无法评分 |
+| [整句转写](benchmarks/results/quality-off.json) | P50 **310 ms**，P95 **373 ms** | 宿主已分句，关闭复核，首个请求单列 |
+| [按需复核](benchmarks/results/quality.json) | 46 / 72 句返回候选，14 句改善，4 句变差 | 中文与混说配对样本 CER 从 7.00% 降到 4.00% |
+| [长口述](benchmarks/results/long.json) | 757.46 秒音频用时 55.97 秒 | 12 段，纯 X-ASR 吞吐，不含断句 |
+| [本地合成](benchmarks/results/tts.json) | 热运行完整 WAV 中位 **2.91 秒** | 5 个热请求，生成仍慢于实际播放 |
+| [流式资源](benchmarks/results/tables.md) | CPU 平均占整机 **15.98%**，RSS 峰值 **2955 MiB** | 含测试客户端和复核子进程，独立显存缺测 |
+
+[重跑方法与失败样本](benchmarks/README.md) · [全部结果表](benchmarks/results/tables.md) · [原型十分钟模拟负载](benchmarks/README.md#旧版十分钟模拟负载)
 
 ## 选一种接入方式
 
@@ -89,6 +105,7 @@ async def recognize(pcm16: bytes, user_consented: bool) -> str:
 | [demo](src/turnlilt/demo) | 独立本地演示页 |
 | [adapters](adapters) | 宿主专用代码，核心包不会导入它们 |
 | [tests](tests) | 协议、管线、取消、适配器与选择性真模型回放 |
+| [benchmarks](benchmarks) | 离线样本生成、计时、错误率、资源采样和可复算的结果 |
 
 ## 验证和许可
 

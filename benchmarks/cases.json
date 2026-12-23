@@ -1,0 +1,544 @@
+{
+  "pressure": [
+    {
+      "source_id": "barge10",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge07",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge08",
+      "variant": "clean"
+    },
+    {
+      "source_id": "backchannel01",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge15",
+      "variant": "noisy"
+    },
+    {
+      "source_id": "barge23",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge24",
+      "variant": "noisy"
+    },
+    {
+      "source_id": "backchannel05",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge01",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge03",
+      "variant": "noisy"
+    },
+    {
+      "source_id": "quiet05",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge14",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge20",
+      "variant": "noisy"
+    },
+    {
+      "source_id": "barge19",
+      "variant": "clean"
+    },
+    {
+      "source_id": "barge02",
+      "variant": "clean"
+    },
+    {
+      "source_id": "backchannel06",
+      "variant": "clean"
+    }
+  ],
+  "sources": [
+    {
+      "id": "long01",
+      "kind": "long",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 0,
+      "lines": [
+        "小白，英雄联盟这把我补位打野，开局本来想从下半区一路刷到上面。",
+        "结果他们三个人提前钻进草里，我没抢到红，连自己的闪现也交了。",
+        "下路一直在喊我去帮忙，可我到的时候兵线已经压进塔了，根本绕不到后面。",
+        "刚才我说等小龙一刷就开，哪怕换掉两个人也挺划算的。",
+        "你看这个时间，离刷新还有一小会儿，咱们的射手刚好回家买东西。",
+        "对面中单从地图上消失了，我猜他会跟着打野一起过来。",
+        "等等，我刚才只看了对面的位置，忘了咱家上单的传送还没好。",
+        "这时候进去就算抢到了，也很可能连着丢两座塔。",
+        "我改主意了，这条小龙放掉，先清中路兵线，把塔保下来。",
+        "小白，你只要提醒辅助去上河道补眼，剩下的我自己来。"
+      ]
+    },
+    {
+      "id": "long02",
+      "kind": "long",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 0,
+      "lines": [
+        "这局剩最后三个人，咱们先把刚才那阵脚步声的位置对一下。",
+        "我在仓库二楼换弹的时候，听见左耳有两下金属碰撞的声音。",
+        "队长当时说那是自己人，可我一回头，发现他明明还在马路对面。",
+        "我就想着扔一颗烟，带着包从天桥冲过去，你到时候帮我倒数。",
+        "刚才探了一下头，桥上没人，出口却有一把长枪架着。",
+        "手里这颗闪光弹也不敢乱丢，队友正从那边摸上来。",
+        "等下，先别倒数，我好像看见楼下的卷帘门打开了。",
+        "从这里下去能绕到他们背后，脚底下铺的还是地毯，动静小得多。",
+        "前面说走天桥的计划取消，咱们现在改走地下车库。",
+        "小白，最后帮我确认一下，狙击手看住东侧楼梯，对吧？"
+      ]
+    },
+    {
+      "id": "long03",
+      "kind": "long",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 0,
+      "lines": [
+        "这道机关卡得我们俩半个晚上都没过去，你帮我理理顺序。",
+        "进门以后有一条水渠，两边各放了一块能踩下去的石板。",
+        "我朋友跑得快，每次都比我早到，他一踩下去，桥就从水里升起来。",
+        "可我背上还扛着那个大箱子，走到一半就会掉下去。",
+        "第一遍我以为得同时踩，后来才发现墙上画了三个不同的图案。",
+        "我本来想让他站在中间别动，我自己跑到角落去转机关。",
+        "唉，好像说反了，只有背着箱子的人才能压住中间那块板。",
+        "刚才还有个细节，红灯一灭，桥面就往回缩，跳早了也不行。",
+        "咱们把分工换一下，我站上圆盘，让他去转铜轮。",
+        "小白，其他步骤都别提示了，你只在蓝灯亮的时候喊一声跳。"
+      ]
+    },
+    {
+      "id": "long04",
+      "kind": "long",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 0,
+      "lines": [
+        "刚打完这把我盯着结算画面看了好久，连下一局的按钮都没按。",
+        "前半场其实挺顺的，大家一边开玩笑一边报位置，配合也特别好。",
+        "后来我在门口犹豫了两秒，没跟上去，就听见耳机里有人叹气。",
+        "我知道他可能只是累了，可从那以后我每一步都在想会不会又拖累别人。",
+        "本来想让你把录像从头到尾过一遍，告诉我到底哪里做错了。",
+        "刚把进度条拉回去，听见自己的声音，心里又有点发紧。",
+        "不过快结束的时候有个小插曲，我只剩一点血，还敢冲出去挡了一下。",
+        "那个一路都不太说话的朋友，居然在队里夸我反应快。",
+        "算了，咱们今天先不复盘，我现在听不进去那么多道理。",
+        "小白，陪我聊聊最后救下队友的那次配合吧，想起来还挺开心的。"
+      ]
+    },
+    {
+      "id": "long05",
+      "kind": "long",
+      "lang": "en",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": -2,
+      "lines": [
+        "I was going to ask you to put us straight back into another match while I got some water.",
+        "We were so close to winning that I could still hear the crowd cheering after the screen went dark.",
+        "The funny thing is, we spent the whole first round arguing about which side of the river to defend.",
+        "Then our youngest player found a path behind the old mill and got us across without a fight.",
+        "I thought everyone was ready to play again, because all the little lights by our names were green.",
+        "Hang on, I just noticed a message from our captain that I missed in the middle of all that noise.",
+        "She needs a few minutes to help her brother with something, and I promised we would play together.",
+        "Forget what I said about starting another game right away.",
+        "Let's stay in the lobby until our captain comes back.",
+        "She found that path for us, so let her choose the next map."
+      ]
+    },
+    {
+      "id": "long06",
+      "kind": "long",
+      "lang": "mix",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 0,
+      "lines": [
+        "小白，我昨天晚上把显示器换了，今天一进训练场就感觉转身特别不跟手。",
+        "右上角的|frame rate|看着挺高，站着不动的时候画面也很稳。",
+        "可鼠标一甩到墙角，好像有人把画面拽住了一下，然后又突然追上来。",
+        "我一开始怀疑是网络问题，专门开了|ping|和|packet loss|两个指标。",
+        "盯了两局，卡住的瞬间数值都没怎么变，倒是那条曲线会冒个尖。",
+        "我刚说要把|vertical sync|关了，再把整个游戏重新启动一遍。",
+        "等一下，我想起来了，昨晚还开了一个能在游戏里看消息的浮窗。",
+        "每次好友上线，右下角刚弹出名字，画面就会顿那么一下。",
+        "刚才的操作先撤回，垂直同步保持原样，只关掉|overlay|就行。",
+        "等我再跑一遍同样的路线，咱们对比两次的|frame time|曲线。"
+      ]
+    },
+    {
+      "id": "barge01",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 1,
+      "lines": [
+        "小白，往左走，哎错了，贴右墙走！"
+      ]
+    },
+    {
+      "id": "barge02",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 2,
+      "lines": [
+        "帮我倒数十秒，算了，直接取消倒数。"
+      ]
+    },
+    {
+      "id": "barge03",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 0,
+      "lines": [
+        "停停停，先听我说完，别接话。"
+      ]
+    },
+    {
+      "id": "barge04",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 2,
+      "lines": [
+        "一号你过来，喊错了，小白报一下剩余时间。"
+      ]
+    },
+    {
+      "id": "barge05",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 3,
+      "lines": [
+        "快快快，别念装备了，就说能不能买。"
+      ]
+    },
+    {
+      "id": "barge06",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 0,
+      "lines": [
+        "我来拆，你掩护，反了，我来掩护你拆。"
+      ]
+    },
+    {
+      "id": "barge07",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 1,
+      "lines": [
+        "提醒我捡药，哦捡过了，删掉这条提醒。"
+      ]
+    },
+    {
+      "id": "barge08",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": -1,
+      "lines": [
+        "刚说留两发，不，留十二发，听清了吗？"
+      ]
+    },
+    {
+      "id": "barge09",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 1,
+      "lines": [
+        "慢点，慢点，上一句从头再说一遍。"
+      ]
+    },
+    {
+      "id": "barge10",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 2,
+      "lines": [
+        "别讲结局！改成只给我一个提示。"
+      ]
+    },
+    {
+      "id": "barge11",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 0,
+      "lines": [
+        "等等，别夸我，刚才救人的是二号。"
+      ]
+    },
+    {
+      "id": "barge12",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 2,
+      "lines": [
+        "把标记放桥头，撤了撤了，放桥底。"
+      ]
+    },
+    {
+      "id": "barge13",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 3,
+      "lines": [
+        "小白别念了，这条换成文字给我看。"
+      ]
+    },
+    {
+      "id": "barge14",
+      "kind": "barge",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 0,
+      "lines": [
+        "一号，报点，哎我叫的是小白，报血量。"
+      ]
+    },
+    {
+      "id": "barge15",
+      "kind": "barge",
+      "lang": "mix",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 1,
+      "lines": [
+        "别说|left|了，快改成|right flank"
+      ]
+    },
+    {
+      "id": "barge16",
+      "kind": "barge",
+      "lang": "mix",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": -1,
+      "lines": [
+        "开|ranked|吧，不打排位，换成训练场。"
+      ]
+    },
+    {
+      "id": "barge17",
+      "kind": "barge",
+      "lang": "mix",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 1,
+      "lines": [
+        "小白，停一下，|replay|只看最后五秒。"
+      ]
+    },
+    {
+      "id": "barge18",
+      "kind": "barge",
+      "lang": "mix",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 2,
+      "lines": [
+        "叫我去拿|buff|？先不拿，救辅助！"
+      ]
+    },
+    {
+      "id": "barge19",
+      "kind": "barge",
+      "lang": "mix",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 0,
+      "lines": [
+        "把|music|调大，哎别，直接静音。"
+      ]
+    },
+    {
+      "id": "barge20",
+      "kind": "barge",
+      "lang": "mix",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 2,
+      "lines": [
+        "|Stop|，不等|cooldown|了，现在就撤。"
+      ]
+    },
+    {
+      "id": "barge21",
+      "kind": "barge",
+      "lang": "en",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 3,
+      "lines": [
+        "Push the stairs. Wait, pull back to the tunnel!"
+      ]
+    },
+    {
+      "id": "barge22",
+      "kind": "barge",
+      "lang": "en",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 0,
+      "lines": [
+        "Alpha, take cover. Sorry, Bravo, watch the roof!"
+      ]
+    },
+    {
+      "id": "barge23",
+      "kind": "barge",
+      "lang": "en",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 1,
+      "lines": [
+        "Stop reading. Give me the short version instead."
+      ]
+    },
+    {
+      "id": "barge24",
+      "kind": "barge",
+      "lang": "en",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": -1,
+      "lines": [
+        "Save that clip. No, cancel it. Don't save anything."
+      ]
+    },
+    {
+      "id": "quiet01",
+      "kind": "quiet",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 1,
+      "lines": [
+        "小白，这段过场我想自己听，你先别出声。"
+      ]
+    },
+    {
+      "id": "quiet02",
+      "kind": "quiet",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 2,
+      "lines": [
+        "现在是队内指挥时间，暂停聊天。"
+      ]
+    },
+    {
+      "id": "quiet03",
+      "kind": "quiet",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 0,
+      "lines": [
+        "我在听楼上的脚步声，先安静。"
+      ]
+    },
+    {
+      "id": "quiet04",
+      "kind": "quiet",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 2,
+      "lines": [
+        "这几句是说给队长听的，小白不用回。"
+      ]
+    },
+    {
+      "id": "quiet05",
+      "kind": "quiet",
+      "lang": "mix",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 3,
+      "lines": [
+        "等我打完这个|boss|再聊，先别说话。"
+      ]
+    },
+    {
+      "id": "quiet06",
+      "kind": "quiet",
+      "lang": "en",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 0,
+      "lines": [
+        "Please stay quiet until I call you again."
+      ]
+    },
+    {
+      "id": "backchannel01",
+      "kind": "backchannel",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 1,
+      "lines": [
+        "嗯，你接着说。"
+      ]
+    },
+    {
+      "id": "backchannel02",
+      "kind": "backchannel",
+      "lang": "zh",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": -1,
+      "lines": [
+        "对，我也这么想。"
+      ]
+    },
+    {
+      "id": "backchannel03",
+      "kind": "backchannel",
+      "lang": "zh",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 1,
+      "lines": [
+        "好，听到了。"
+      ]
+    },
+    {
+      "id": "backchannel04",
+      "kind": "backchannel",
+      "lang": "zh",
+      "zh_voice": "Microsoft Huihui Desktop",
+      "rate": 2,
+      "lines": [
+        "然后呢？"
+      ]
+    },
+    {
+      "id": "backchannel05",
+      "kind": "backchannel",
+      "lang": "mix",
+      "zh_voice": "Microsoft Kangkang",
+      "rate": 0,
+      "lines": [
+        "|OK|，继续吧。"
+      ]
+    },
+    {
+      "id": "backchannel06",
+      "kind": "backchannel",
+      "lang": "en",
+      "zh_voice": "Microsoft Yaoyao",
+      "rate": 2,
+      "lines": [
+        "Yeah, go on."
+      ]
+    }
+  ]
+}

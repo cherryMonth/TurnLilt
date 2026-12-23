@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "suite": "cancel",
+  "utc": "2026-12-23T12:17:42.575704+00:00",
+  "corpus_sha256": "bd91b07ff3a3b9d4f5851975683616a18348394937c2eaa2ef8e13398ea091f0",
+  "environment": {
+    "python": "3.13.11",
+    "os": "Windows",
+    "arch": "AMD64",
+    "logical_cpus": 32,
+    "packages": {
+      "pipecat-ai": "1.19.0",
+      "sherpa-onnx": "2.0.4",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.3.5",
+      "transcribe-cpp": "0.6.0",
+      "sentencepiece": "0.2.3",
+      "psutil": "7.2.2",
+      "aiohttp": "3.14.5"
+    }
+  },
+  "result": {
+    "case": "barge07-clean",
+    "worker_receipt_confirmed": true,
+    "worker_reaped_at_ack": true,
+    "reviews_received": 0,
+    "stop_ack_ms": 52.44,
+    "stop_to_reopen_ms": 98.26,
+    "reopen_policy": "off",
+    "post_reopen_observation_ms": 500
+  },
+  "resources": {
+    "duration_s": 17.704,
+    "tree_cpu_seconds": 42.422,
+    "tree_cpu_pct_machine": 7.49,
+    "rss_mean_mib": 467.0,
+    "rss_peak_sample_mib": 867.6,
+    "min_available_ram_mib": 11525.2,
+    "sample_count": 64,
+    "process_read_errors": 0,
+    "tree_vram_mib": null
+  }
+}

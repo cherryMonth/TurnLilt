@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "suite": "tts",
+  "utc": "2026-12-23T12:16:41.906086+00:00",
+  "corpus_sha256": null,
+  "environment": {
+    "python": "3.13.11",
+    "os": "Windows",
+    "arch": "AMD64",
+    "logical_cpus": 32,
+    "packages": {
+      "pipecat-ai": "1.19.0",
+      "sherpa-onnx": "2.0.4",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.3.5",
+      "transcribe-cpp": "0.6.0",
+      "sentencepiece": "0.2.3",
+      "psutil": "7.2.2",
+      "aiohttp": "3.14.5"
+    }
+  },
+  "result": {
+    "rows": [
+      {
+        "probe": 0,
+        "cold": true,
+        "audio_s": 2.08,
+        "elapsed_ms": 9375.23,
+        "rtf": 4.5073
+      },
+      {
+        "probe": 1,
+        "cold": false,
+        "audio_s": 2.08,
+        "elapsed_ms": 2534.5,
+        "rtf": 1.2185
+      },
+      {
+        "probe": 2,
+        "cold": false,
+        "audio_s": 2.08,
+        "elapsed_ms": 2656.28,
+        "rtf": 1.2771
+      },
+      {
+        "probe": 3,
+        "cold": false,
+        "audio_s": 2.56,
+        "elapsed_ms": 3152.57,
+        "rtf": 1.2315
+      },
+      {
+        "probe": 4,
+        "cold": false,
+        "audio_s": 2.48,
+        "elapsed_ms": 2907.09,
+        "rtf": 1.1722
+      },
+      {
+        "probe": 5,
+        "cold": false,
+        "audio_s": 3.04,
+        "elapsed_ms": 3517.16,
+        "rtf": 1.157
+      }
+    ],
+    "warm_median_ms": 2907.09,
+    "warm_median_rtf": 1.2185
+  },
+  "resources": {
+    "duration_s": 24.346,
+    "tree_cpu_seconds": 53.5,
+    "tree_cpu_pct_machine": 6.87,
+    "rss_mean_mib": 936.5,
+    "rss_peak_sample_mib": 1210.3,
+    "min_available_ram_mib": 11251.6,
+    "sample_count": 87,
+    "process_read_errors": 0,
+    "tree_vram_mib": null
+  }
+}

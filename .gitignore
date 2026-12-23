@@ -53,6 +53,8 @@ Thumbs.db
 /private/
 /recordings/
 /artifacts/
+/benchmark-audio/
+/benchmark-runs/
 /logs/
 /cache/
 /local/

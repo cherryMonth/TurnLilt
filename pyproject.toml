@@ -23,6 +23,7 @@ aec = ["livekit==1.4.0"]
 review = ["transcribe-cpp==0.6.0"]
 tts = ["sentencepiece==0.2.3"]
 test = ["pytest>=8,<10"]
+bench = ["psutil>=6,<8", "transcribe-cpp==0.6.0", "sentencepiece==0.2.3"]
 
 [project.scripts]
 turnlilt = "turnlilt.__main__:main"
@@ -36,6 +37,6 @@ namespaces = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = [".", "src"]
 addopts = "-ra"
 markers = ["models: optional offline tests requiring user-provided local model files"]
