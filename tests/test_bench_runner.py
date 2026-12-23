@@ -8,7 +8,7 @@ import wave
 import pytest
 
 from benchmarks.run import load_cases
-from benchmarks.summary import summarize
+from benchmarks.summary import paired, summarize
 
 
 def fixture(root):
@@ -68,3 +68,38 @@ def test_stream_sample_relationships():
     assert all(r["segmentation"] == "single" and not r["early_cut_signals"] for r in valid)
     assert len(valid) == result["summary"]["timing_ms"]["draft_after_offset_ms"]["n"]
     assert sum(r["correct_control"] is True for r in rows) == result["summary"]["controls"]["correct"]
+
+
+def test_paired_tables_match_reports_and_reject_mismatched_inputs(tmp_path):
+    folder = Path(__file__).resolve().parents[1] / "benchmarks/results"
+    assert paired(folder) + "\n" == (folder / "paired.md").read_text(encoding="utf8")
+    for name, review in (("humdial", "humdial-review"), ("synthetic", "quality")):
+        data = json.loads((folder / f"paired-{name}.json").read_bytes())
+        other = json.loads((folder / f"{review}.json").read_bytes())
+        clips = [r for r in other["result"]["rows"] if r["status"] == "ok"]
+        assert all(r["tl"]["errors"] == c["draft_edits"] for r, c in zip(data["rows"], clips, strict=True))
+        assert all(not r[m]["has_tag"] and r[m]["ms"] > 0 for r in data["rows"] for m in ("sv", "tl"))
+    metrics = tmp_path / "paired-humdial.json"
+    metrics.write_bytes((folder / metrics.name).read_bytes())
+    target = tmp_path / "humdial-review.json"
+    report = json.loads((folder / target.name).read_bytes())
+    report["result"]["rows"].reverse()
+    target.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="segment order"):
+        paired(tmp_path)
+    report["corpus_sha256"] = "different"
+    target.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="review run"):
+        paired(tmp_path)
+
+
+def test_cross_table_excludes_insertions_against_empty_references(tmp_path):
+    folder = Path(__file__).resolve().parents[1] / "benchmarks/results"
+    for name in ("quality-off", "quality", "stream", "long", "tts", "cancel"):
+        path = folder / (name + ".json")
+        report = json.loads(path.read_bytes())
+        if name == "quality":
+            report["result"]["rows"].append(dict(status="ok", lang="zh", variant="clean",
+                                                  draft_edits=5, reference_units=0))
+        (tmp_path / path.name).write_text(json.dumps(report))
+    assert summarize(tmp_path) == summarize(folder)

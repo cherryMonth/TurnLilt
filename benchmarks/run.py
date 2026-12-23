@@ -197,6 +197,8 @@ async def measure(args, cases, read_pcm):
             return await tts(client, token)
         if args.suite == "quality":
             from .quality import run
+            if getattr(args, "humdial", None):
+                cases = [dict(c, source_id=c["id"].split("-")[0]) for c in cases]
         else:
             from .streaming import run
         return await run(client, token, cases, read_pcm, policy=args.policy)
@@ -217,7 +219,9 @@ def environment():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", choices=["quality", "stream", "long", "tts", "cancel"])
-    parser.add_argument("--corpus", type=Path)
+    audio = parser.add_mutually_exclusive_group()
+    audio.add_argument("--corpus", type=Path)
+    audio.add_argument("--humdial", type=Path, help="Pre-segmented public subset for quality only")
     parser.add_argument("--policy", choices=["off", "auto", "always"])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -226,12 +230,19 @@ def main():
     if args.suite not in ("quality", "stream") and args.policy:
         parser.error("--policy applies only to quality and stream")
     args.policy = args.policy or ("always" if args.suite == "cancel" else "auto")
-    if args.suite != "tts" and not args.corpus:
+    if args.humdial and args.suite != "quality":
+        parser.error("--humdial supplies clips for quality only")
+    if args.suite != "tts" and not (args.corpus or args.humdial):
         parser.error("--corpus is required for this suite")
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[name] = "1"
 
-    cases, read_pcm = load_cases(args.corpus) if args.corpus else ([], None)
+    if args.humdial:
+        from .compare import humdial
+
+        cases, read_pcm = humdial(args.humdial.joinpath)
+    else:
+        cases, read_pcm = load_cases(args.corpus) if args.corpus else ([], None)
     fingerprint = sha256(json.dumps(cases, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     output = {
         "format": 1, "suite": args.suite, "utc": datetime.now(timezone.utc).isoformat(),

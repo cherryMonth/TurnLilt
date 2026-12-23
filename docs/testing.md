@@ -1,6 +1,13 @@
 # 验证与复现
 
-[基准测试与复现命令](../benchmarks/README.md)独立于功能测试。可从仓库根目录运行 `python -m benchmarks.summary benchmarks/results`，无需模型即可从逐项 JSON 重新生成[汇总表](../benchmarks/results/tables.md)。
+本页验证接口、生命周期和适配器。评估效果请看[评测报告](../benchmarks/README.md)和[复现命令](../benchmarks/protocol.md)。仓库根目录可直接复算两张表，无需载入模型。
+
+```sh
+python -m benchmarks.summary benchmarks/results
+python -m benchmarks.summary benchmarks/results --paired
+```
+
+[服务与资源表](../benchmarks/results/tables.md) · [同音频识别对照表](../benchmarks/results/paired.md)
 
 ## 不用下载模型的测试
 
@@ -50,7 +57,9 @@ python -m build
 
 验证平台为 Windows x64、Python 3.13.11、Node.js 24、Open-LLM-VTuber 1.2.1 接口类。使用本机已有第三方依赖与固定模型。首版 wheel 在源码目录外安装到独立目标目录，禁用 pytest 的源码路径注入，40 项 Python 测试、9 项 Node 测试通过。加入基准套件后，用五组真实模型、宿主接口类和外置合成样本执行源码回归，65 项 Python 测试、9 项 Node 测试通过。两个适配器返回相同的非空初稿，只能证明这条样本的接口一致性。
 
-独立发布版未做跨平台全新联网安装、真人录音、扬声器回声、宿主完整 UI、游戏帧率或长时间稳定性验收。
+新增双路评测后同一环境回归 74 项 Python、9 项 Node 测试通过。[裁音与双路调用测试](../tests/test_compare.py)用替身验证裁切、预热顺序和结果隐私。[报告测试](../tests/test_bench_runner.py)从归档计数复算两个表格，拒绝错配的音频清单和条目顺序。实际识别结果来自另外的模型评测。
+
+已测公开真人录音片段。尚未做跨平台全新联网安装、现场开麦、扬声器回声、宿主完整 UI、游戏帧率或长时间稳定性验收。
 
 ### 现场复测建议
 

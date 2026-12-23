@@ -1,0 +1,1231 @@
+{
+  "corpus_sha256": "bd91b07ff3a3b9d4f5851975683616a18348394937c2eaa2ef8e13398ea091f0",
+  "sherpa": "2.0.4",
+  "model_sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "rows": [
+    {
+      "id": "barge01-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 12,
+      "tl": {
+        "errors": 1,
+        "ms": 419.551,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 192.863,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge01-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 12,
+      "sv": {
+        "errors": 3,
+        "ms": 260.283,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 461.693,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge02-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 14,
+      "sv": {
+        "errors": 2,
+        "ms": 230.357,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 429.559,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge02-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 14,
+      "tl": {
+        "errors": 0,
+        "ms": 460.318,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 2,
+        "ms": 256.661,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge03-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 11,
+      "tl": {
+        "errors": 1,
+        "ms": 497.842,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 230.755,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge03-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 11,
+      "sv": {
+        "errors": 0,
+        "ms": 252.734,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 522.773,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge04-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 17,
+      "sv": {
+        "errors": 0,
+        "ms": 222.555,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 456.232,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge04-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 17,
+      "tl": {
+        "errors": 0,
+        "ms": 469.491,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 258.193,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge05-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 14,
+      "tl": {
+        "errors": 1,
+        "ms": 321.209,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 130.243,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge05-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 14,
+      "sv": {
+        "errors": 0,
+        "ms": 150.823,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 392.09,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge06-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 14,
+      "sv": {
+        "errors": 0,
+        "ms": 179.593,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 438.702,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge06-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 14,
+      "tl": {
+        "errors": 1,
+        "ms": 503.362,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 311.179,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge07-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 15,
+      "tl": {
+        "errors": 2,
+        "ms": 483.09,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 2,
+        "ms": 239.82,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge07-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 15,
+      "sv": {
+        "errors": 0,
+        "ms": 267.888,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 508.96,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge08-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 14,
+      "sv": {
+        "errors": 0,
+        "ms": 300.413,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 534.779,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge08-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 14,
+      "tl": {
+        "errors": 0,
+        "ms": 482.516,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 306.991,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge09-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 13,
+      "tl": {
+        "errors": 0,
+        "ms": 459.074,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 239.32,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge09-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 13,
+      "sv": {
+        "errors": 0,
+        "ms": 250.115,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 400.051,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge10-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 13,
+      "sv": {
+        "errors": 0,
+        "ms": 137.123,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 229.596,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge10-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 13,
+      "tl": {
+        "errors": 0,
+        "ms": 374.548,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 172.063,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge11-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 13,
+      "tl": {
+        "errors": 0,
+        "ms": 357.859,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 275.941,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge11-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 13,
+      "sv": {
+        "errors": 1,
+        "ms": 252.311,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 542.223,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge12-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 13,
+      "sv": {
+        "errors": 0,
+        "ms": 218.324,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 426.913,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge12-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 13,
+      "tl": {
+        "errors": 0,
+        "ms": 437.497,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 226.548,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge13-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 14,
+      "tl": {
+        "errors": 0,
+        "ms": 363.252,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 188.041,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge13-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 14,
+      "sv": {
+        "errors": 0,
+        "ms": 198.538,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 370.236,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge14-clean",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 14,
+      "sv": {
+        "errors": 2,
+        "ms": 266.406,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 2,
+        "ms": 468.304,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge14-noisy",
+      "kind": "barge",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 14,
+      "tl": {
+        "errors": 1,
+        "ms": 542.881,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 4,
+        "ms": 249.521,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge15-clean",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 20,
+      "tl": {
+        "errors": 0,
+        "ms": 471.101,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 217.942,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge15-noisy",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 20,
+      "sv": {
+        "errors": 0,
+        "ms": 202.485,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 526.813,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge16-clean",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 17,
+      "sv": {
+        "errors": 1,
+        "ms": 308.566,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 6,
+        "ms": 551.253,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge16-noisy",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 17,
+      "tl": {
+        "errors": 4,
+        "ms": 601.434,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 324.939,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge17-clean",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 17,
+      "tl": {
+        "errors": 0,
+        "ms": 426.929,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 151.542,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge17-noisy",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 17,
+      "sv": {
+        "errors": 1,
+        "ms": 216.092,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 545.432,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge18-clean",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 14,
+      "sv": {
+        "errors": 1,
+        "ms": 229.268,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 328.845,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge18-noisy",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 14,
+      "tl": {
+        "errors": 5,
+        "ms": 702.586,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 3,
+        "ms": 300.592,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge19-clean",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 14,
+      "tl": {
+        "errors": 3,
+        "ms": 525.643,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 267.264,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge19-noisy",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 14,
+      "sv": {
+        "errors": 2,
+        "ms": 288.676,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 2,
+        "ms": 614.327,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge20-clean",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 19,
+      "sv": {
+        "errors": 0,
+        "ms": 261.391,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 532.23,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge20-noisy",
+      "kind": "barge",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 19,
+      "tl": {
+        "errors": 0,
+        "ms": 582.133,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 4,
+        "ms": 285.819,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge21-clean",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "clean",
+      "units": 9,
+      "tl": {
+        "errors": 0,
+        "ms": 356.059,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 165.647,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge21-noisy",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "noisy",
+      "units": 9,
+      "sv": {
+        "errors": 1,
+        "ms": 205.526,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 416.415,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge22-clean",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "clean",
+      "units": 8,
+      "sv": {
+        "errors": 0,
+        "ms": 265.175,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 514.649,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge22-noisy",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "noisy",
+      "units": 8,
+      "tl": {
+        "errors": 0,
+        "ms": 545.618,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 294.613,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge23-clean",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "clean",
+      "units": 8,
+      "tl": {
+        "errors": 0,
+        "ms": 396.367,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 191.848,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge23-noisy",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "noisy",
+      "units": 8,
+      "sv": {
+        "errors": 0,
+        "ms": 202.739,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 379.215,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge24-clean",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "clean",
+      "units": 9,
+      "sv": {
+        "errors": 0,
+        "ms": 261.068,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 520.956,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "barge24-noisy",
+      "kind": "barge",
+      "lang": "en",
+      "variant": "noisy",
+      "units": 9,
+      "tl": {
+        "errors": 0,
+        "ms": 604.854,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 275.959,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet01-clean",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 16,
+      "tl": {
+        "errors": 0,
+        "ms": 443.005,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 193.912,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet01-noisy",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 16,
+      "sv": {
+        "errors": 1,
+        "ms": 218.706,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 473.175,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet02-clean",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 13,
+      "sv": {
+        "errors": 0,
+        "ms": 184.901,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 333.38,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet02-noisy",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 13,
+      "tl": {
+        "errors": 1,
+        "ms": 356.494,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 2,
+        "ms": 220.361,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet03-clean",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 12,
+      "tl": {
+        "errors": 0,
+        "ms": 328.661,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 174.5,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet03-noisy",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 12,
+      "sv": {
+        "errors": 0,
+        "ms": 222.134,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 410.401,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet04-clean",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 15,
+      "sv": {
+        "errors": 0,
+        "ms": 177.384,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 406.528,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet04-noisy",
+      "kind": "quiet",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 15,
+      "tl": {
+        "errors": 0,
+        "ms": 400.634,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 228.916,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet05-clean",
+      "kind": "quiet",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 16,
+      "tl": {
+        "errors": 0,
+        "ms": 358.037,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 170.215,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet05-noisy",
+      "kind": "quiet",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 16,
+      "sv": {
+        "errors": 0,
+        "ms": 193.444,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 422.3,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet06-clean",
+      "kind": "quiet",
+      "lang": "en",
+      "variant": "clean",
+      "units": 8,
+      "sv": {
+        "errors": 0,
+        "ms": 162.475,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 364.933,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "quiet06-noisy",
+      "kind": "quiet",
+      "lang": "en",
+      "variant": "noisy",
+      "units": 8,
+      "tl": {
+        "errors": 0,
+        "ms": 417.428,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 206.406,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel01-clean",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 5,
+      "tl": {
+        "errors": 1,
+        "ms": 306.347,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 123.356,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel01-noisy",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 5,
+      "sv": {
+        "errors": 1,
+        "ms": 125.214,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 298.842,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel02-clean",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 6,
+      "sv": {
+        "errors": 0,
+        "ms": 140.729,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 331.886,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel02-noisy",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 6,
+      "tl": {
+        "errors": 0,
+        "ms": 353.228,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 153.985,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel03-clean",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 4,
+      "tl": {
+        "errors": 0,
+        "ms": 287.851,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 114.162,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel03-noisy",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 4,
+      "sv": {
+        "errors": 0,
+        "ms": 134.198,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 307.715,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel04-clean",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "clean",
+      "units": 3,
+      "sv": {
+        "errors": 0,
+        "ms": 76.202,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 152.676,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel04-noisy",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "noisy",
+      "units": 3,
+      "tl": {
+        "errors": 0,
+        "ms": 198.757,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 89.174,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel05-clean",
+      "kind": "backchannel",
+      "lang": "mix",
+      "variant": "clean",
+      "units": 5,
+      "tl": {
+        "errors": 0,
+        "ms": 275.052,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 118.849,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel05-noisy",
+      "kind": "backchannel",
+      "lang": "mix",
+      "variant": "noisy",
+      "units": 5,
+      "sv": {
+        "errors": 1,
+        "ms": 138.349,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 286.504,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel06-clean",
+      "kind": "backchannel",
+      "lang": "en",
+      "variant": "clean",
+      "units": 3,
+      "sv": {
+        "errors": 0,
+        "ms": 102.77,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 259.748,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "backchannel06-noisy",
+      "kind": "backchannel",
+      "lang": "en",
+      "variant": "noisy",
+      "units": 3,
+      "tl": {
+        "errors": 1,
+        "ms": 290.994,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 153.386,
+        "has_tag": false
+      }
+    }
+  ]
+}

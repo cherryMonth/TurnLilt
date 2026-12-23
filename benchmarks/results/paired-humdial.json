@@ -1,0 +1,1112 @@
+{
+  "corpus_sha256": "2f46e149061b3d2c094bee6f5de3b0ce8625d6ae2ff2344b66478905d369b87f",
+  "sherpa": "2.0.4",
+  "model_sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "rows": [
+    {
+      "id": "hd01-1",
+      "kind": "ask",
+      "lang": "zh",
+      "variant": "public",
+      "units": 14,
+      "tl": {
+        "errors": 2,
+        "ms": 391.467,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 218.682,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd01-2",
+      "kind": "ask",
+      "lang": "zh",
+      "variant": "public",
+      "units": 15,
+      "sv": {
+        "errors": 0,
+        "ms": 241.32,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 482.691,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd02-1",
+      "kind": "ask",
+      "lang": "zh",
+      "variant": "public",
+      "units": 16,
+      "sv": {
+        "errors": 0,
+        "ms": 202.748,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 404.426,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd02-2",
+      "kind": "ask",
+      "lang": "zh",
+      "variant": "public",
+      "units": 16,
+      "tl": {
+        "errors": 1,
+        "ms": 468.401,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 286.281,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd03-1",
+      "kind": "ask",
+      "lang": "en",
+      "variant": "public",
+      "units": 15,
+      "tl": {
+        "errors": 0,
+        "ms": 945.717,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 544.955,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd03-2",
+      "kind": "ask",
+      "lang": "en",
+      "variant": "public",
+      "units": 10,
+      "sv": {
+        "errors": 0,
+        "ms": 235.584,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 621.526,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd04-1",
+      "kind": "deny",
+      "lang": "zh",
+      "variant": "public",
+      "units": 16,
+      "sv": {
+        "errors": 0,
+        "ms": 253.246,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 543.618,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd04-2",
+      "kind": "deny",
+      "lang": "zh",
+      "variant": "public",
+      "units": 8,
+      "tl": {
+        "errors": 0,
+        "ms": 304.676,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 190.19,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd05-1",
+      "kind": "deny",
+      "lang": "zh",
+      "variant": "public",
+      "units": 15,
+      "tl": {
+        "errors": 0,
+        "ms": 383.193,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 186.402,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd05-2",
+      "kind": "deny",
+      "lang": "zh",
+      "variant": "public",
+      "units": 8,
+      "sv": {
+        "errors": 0,
+        "ms": 102.209,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 233.958,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd06-1",
+      "kind": "deny",
+      "lang": "en",
+      "variant": "public",
+      "units": 12,
+      "sv": {
+        "errors": 0,
+        "ms": 309.771,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 547.65,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd06-2",
+      "kind": "deny",
+      "lang": "en",
+      "variant": "public",
+      "units": 7,
+      "tl": {
+        "errors": 0,
+        "ms": 280.185,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 132.012,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd07-1",
+      "kind": "repeat",
+      "lang": "zh",
+      "variant": "public",
+      "units": 26,
+      "tl": {
+        "errors": 0,
+        "ms": 520.827,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 261.801,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd07-2",
+      "kind": "repeat",
+      "lang": "zh",
+      "variant": "public",
+      "units": 28,
+      "sv": {
+        "errors": 0,
+        "ms": 237.027,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 507.431,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd08-1",
+      "kind": "repeat",
+      "lang": "zh",
+      "variant": "public",
+      "units": 21,
+      "sv": {
+        "errors": 0,
+        "ms": 194.823,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 404.888,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd08-2",
+      "kind": "repeat",
+      "lang": "zh",
+      "variant": "public",
+      "units": 27,
+      "tl": {
+        "errors": 0,
+        "ms": 498.423,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 260.257,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd09-1",
+      "kind": "repeat",
+      "lang": "en",
+      "variant": "public",
+      "units": 15,
+      "tl": {
+        "errors": 2,
+        "ms": 708.159,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 2,
+        "ms": 347.838,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd09-2",
+      "kind": "repeat",
+      "lang": "en",
+      "variant": "public",
+      "units": 11,
+      "sv": {
+        "errors": 0,
+        "ms": 212.412,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 469.441,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd10-1",
+      "kind": "shift",
+      "lang": "zh",
+      "variant": "public",
+      "units": 16,
+      "sv": {
+        "errors": 0,
+        "ms": 160.494,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 340.695,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd10-2",
+      "kind": "shift",
+      "lang": "zh",
+      "variant": "public",
+      "units": 22,
+      "tl": {
+        "errors": 0,
+        "ms": 373.499,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 179.536,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd11-1",
+      "kind": "shift",
+      "lang": "zh",
+      "variant": "public",
+      "units": 22,
+      "tl": {
+        "errors": 1,
+        "ms": 394.783,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 194.62,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd11-2",
+      "kind": "shift",
+      "lang": "zh",
+      "variant": "public",
+      "units": 21,
+      "sv": {
+        "errors": 0,
+        "ms": 177.073,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 404.699,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd12-1",
+      "kind": "shift",
+      "lang": "en",
+      "variant": "public",
+      "units": 10,
+      "sv": {
+        "errors": 0,
+        "ms": 222.514,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 413.319,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd12-2",
+      "kind": "shift",
+      "lang": "en",
+      "variant": "public",
+      "units": 14,
+      "tl": {
+        "errors": 1,
+        "ms": 582.687,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 297.992,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd13-1",
+      "kind": "wait",
+      "lang": "zh",
+      "variant": "public",
+      "units": 25,
+      "tl": {
+        "errors": 0,
+        "ms": 444.147,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 260.267,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd13-2",
+      "kind": "wait",
+      "lang": "zh",
+      "variant": "public",
+      "units": 8,
+      "sv": {
+        "errors": 0,
+        "ms": 141.662,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 236.371,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd14-1",
+      "kind": "wait",
+      "lang": "zh",
+      "variant": "public",
+      "units": 14,
+      "sv": {
+        "errors": 0,
+        "ms": 145.535,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 299.125,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd14-2",
+      "kind": "wait",
+      "lang": "zh",
+      "variant": "public",
+      "units": 5,
+      "tl": {
+        "errors": 0,
+        "ms": 191.211,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 88.357,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd15-1",
+      "kind": "wait",
+      "lang": "en",
+      "variant": "public",
+      "units": 15,
+      "tl": {
+        "errors": 6,
+        "ms": 673.735,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 3,
+        "ms": 321.29,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd15-2",
+      "kind": "wait",
+      "lang": "en",
+      "variant": "public",
+      "units": 4,
+      "sv": {
+        "errors": 0,
+        "ms": 95.786,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 218.046,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd16-1",
+      "kind": "pause",
+      "lang": "zh",
+      "variant": "public",
+      "units": 17,
+      "sv": {
+        "errors": 5,
+        "ms": 162.798,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 5,
+        "ms": 338.789,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd17-1",
+      "kind": "pause",
+      "lang": "zh",
+      "variant": "public",
+      "units": 19,
+      "tl": {
+        "errors": 5,
+        "ms": 330.536,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 5,
+        "ms": 155.004,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd18-1",
+      "kind": "pause",
+      "lang": "en",
+      "variant": "public",
+      "units": 11,
+      "tl": {
+        "errors": 1,
+        "ms": 506.377,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 242.416,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd19-1",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "public",
+      "units": 15,
+      "sv": {
+        "errors": 0,
+        "ms": 135.967,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 289.837,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd19-2",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "public",
+      "units": 3,
+      "sv": {
+        "errors": 0,
+        "ms": 69.826,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 154.286,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd20-1",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "public",
+      "units": 18,
+      "tl": {
+        "errors": 0,
+        "ms": 314.477,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 166.953,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd20-2",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "public",
+      "units": 4,
+      "tl": {
+        "errors": 0,
+        "ms": 173.812,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 79.529,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd21-1",
+      "kind": "backchannel",
+      "lang": "en",
+      "variant": "public",
+      "units": 9,
+      "sv": {
+        "errors": 1,
+        "ms": 209.443,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 2,
+        "ms": 410.088,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd21-2",
+      "kind": "backchannel",
+      "lang": "en",
+      "variant": "public",
+      "units": 2,
+      "sv": {
+        "errors": 0,
+        "ms": 74.199,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 156.92,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd22-1",
+      "kind": "ask",
+      "lang": "zh",
+      "variant": "public",
+      "units": 21,
+      "tl": {
+        "errors": 0,
+        "ms": 311.038,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 169.457,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd22-2",
+      "kind": "ask",
+      "lang": "zh",
+      "variant": "public",
+      "units": 16,
+      "tl": {
+        "errors": 0,
+        "ms": 296.651,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 159.533,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd23-1",
+      "kind": "ask",
+      "lang": "en",
+      "variant": "public",
+      "units": 11,
+      "sv": {
+        "errors": 0,
+        "ms": 180.792,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 389.94,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd23-2",
+      "kind": "ask",
+      "lang": "en",
+      "variant": "public",
+      "units": 12,
+      "sv": {
+        "errors": 1,
+        "ms": 206.675,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 2,
+        "ms": 407.245,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd24-1",
+      "kind": "deny",
+      "lang": "zh",
+      "variant": "public",
+      "units": 20,
+      "tl": {
+        "errors": 0,
+        "ms": 358.222,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 163.915,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd24-2",
+      "kind": "deny",
+      "lang": "zh",
+      "variant": "public",
+      "units": 6,
+      "tl": {
+        "errors": 0,
+        "ms": 173.38,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 84.299,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd25-1",
+      "kind": "deny",
+      "lang": "en",
+      "variant": "public",
+      "units": 11,
+      "sv": {
+        "errors": 0,
+        "ms": 166.587,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 365.481,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd25-2",
+      "kind": "deny",
+      "lang": "en",
+      "variant": "public",
+      "units": 5,
+      "sv": {
+        "errors": 0,
+        "ms": 96.914,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 178.314,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd26-1",
+      "kind": "repeat",
+      "lang": "zh",
+      "variant": "public",
+      "units": 15,
+      "tl": {
+        "errors": 0,
+        "ms": 232.719,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 126.869,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd26-2",
+      "kind": "repeat",
+      "lang": "zh",
+      "variant": "public",
+      "units": 24,
+      "tl": {
+        "errors": 0,
+        "ms": 420.514,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 204.715,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd27-1",
+      "kind": "repeat",
+      "lang": "en",
+      "variant": "public",
+      "units": 16,
+      "sv": {
+        "errors": 1,
+        "ms": 303.494,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 612.226,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd27-2",
+      "kind": "repeat",
+      "lang": "en",
+      "variant": "public",
+      "units": 16,
+      "sv": {
+        "errors": 3,
+        "ms": 294.962,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 597.695,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd28-1",
+      "kind": "shift",
+      "lang": "zh",
+      "variant": "public",
+      "units": 14,
+      "tl": {
+        "errors": 0,
+        "ms": 328.957,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 151.432,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd28-2",
+      "kind": "shift",
+      "lang": "zh",
+      "variant": "public",
+      "units": 20,
+      "tl": {
+        "errors": 0,
+        "ms": 331.744,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 185.998,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd29-1",
+      "kind": "shift",
+      "lang": "en",
+      "variant": "public",
+      "units": 11,
+      "sv": {
+        "errors": 1,
+        "ms": 276.914,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 496.734,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd29-2",
+      "kind": "shift",
+      "lang": "en",
+      "variant": "public",
+      "units": 20,
+      "sv": {
+        "errors": 2,
+        "ms": 335.678,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 666.097,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd30-1",
+      "kind": "wait",
+      "lang": "zh",
+      "variant": "public",
+      "units": 18,
+      "tl": {
+        "errors": 0,
+        "ms": 445.168,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 220.866,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd30-2",
+      "kind": "wait",
+      "lang": "zh",
+      "variant": "public",
+      "units": 6,
+      "tl": {
+        "errors": 0,
+        "ms": 175.902,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 81.577,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd31-1",
+      "kind": "wait",
+      "lang": "en",
+      "variant": "public",
+      "units": 12,
+      "sv": {
+        "errors": 3,
+        "ms": 206.307,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 3,
+        "ms": 456.148,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd31-2",
+      "kind": "wait",
+      "lang": "en",
+      "variant": "public",
+      "units": 6,
+      "sv": {
+        "errors": 0,
+        "ms": 122.389,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 206.542,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd32-1",
+      "kind": "pause",
+      "lang": "zh",
+      "variant": "public",
+      "units": 20,
+      "tl": {
+        "errors": 6,
+        "ms": 460.291,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 5,
+        "ms": 225.297,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd33-1",
+      "kind": "pause",
+      "lang": "en",
+      "variant": "public",
+      "units": 12,
+      "tl": {
+        "errors": 2,
+        "ms": 553.965,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 1,
+        "ms": 285.103,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd34-1",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "public",
+      "units": 11,
+      "sv": {
+        "errors": 0,
+        "ms": 118.357,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 0,
+        "ms": 231.334,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd34-2",
+      "kind": "backchannel",
+      "lang": "zh",
+      "variant": "public",
+      "units": 2,
+      "sv": {
+        "errors": 1,
+        "ms": 56.807,
+        "has_tag": false
+      },
+      "tl": {
+        "errors": 1,
+        "ms": 149.497,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd35-1",
+      "kind": "backchannel",
+      "lang": "en",
+      "variant": "public",
+      "units": 9,
+      "tl": {
+        "errors": 1,
+        "ms": 298.128,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 0,
+        "ms": 151.012,
+        "has_tag": false
+      }
+    },
+    {
+      "id": "hd35-2",
+      "kind": "backchannel",
+      "lang": "en",
+      "variant": "public",
+      "units": 2,
+      "tl": {
+        "errors": 2,
+        "ms": 149.606,
+        "has_tag": false
+      },
+      "sv": {
+        "errors": 2,
+        "ms": 67.402,
+        "has_tag": false
+      }
+    }
+  ]
+}

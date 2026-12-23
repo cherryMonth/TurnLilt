@@ -3,4 +3,4 @@ recursive-include docs *.md *.yaml
 recursive-include examples *.py
 recursive-include adapters *.md *.js *.py *.json
 recursive-include tests *.py *.mjs
-recursive-include benchmarks *.py *.ps1 *.json *.md
+recursive-include benchmarks *.py *.ps1 *.json *.md *.txt
