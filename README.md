@@ -2,7 +2,7 @@
 
 **给单人语音应用用的本地中英转写和话轮控制组件。** 当虚拟角色正在说话，用户插了一句「嗯」或「等一下」，听澜把暂停、续播或打断的信号交给宿主。宿主决定是否回答，并控制实际播放。
 
-[看实测结果](benchmarks/README.md) · [理解架构](docs/design.md) · [接入 API](docs/api.md) · [准备模型](docs/models.md) · [运行测试](docs/testing.md)
+[固定基准](benchmarks/baseline/README.md) · [看实测结果](benchmarks/README.md) · [理解架构](docs/design.md) · [接入 API](docs/api.md) · [准备模型](docs/models.md) · [运行测试](docs/testing.md)
 
 ## 适合我的项目吗？
 
@@ -34,6 +34,7 @@ Windows，i9-14900KF，32 GiB 内存。下表区分已分句识别、实时回�
 
 | 实验 | 结果 | 选型含义 |
 | --- | --- | --- |
+| [真人实时回放，关闭复核](benchmarks/results/baseline-v1/tables.md) | AIRI、OLVT、听澜一次交对 20、22、23 段，共 28 段。共同单稿 24 段的中位耗时为 1207、1287、1172 ms | 外部方案重放本机组件。改口、资源占用和英文错误率仍需分开比较 |
 | [65 段公开真人语音，两路同音频](benchmarks/results/paired.md) | 听澜首遍 / VTuber 的 SenseVoice，[去除停顿标记后](benchmarks/README.md#humdial-计分勘误)中文 CER 1.01% / 0.34%，英文 WER 10.14% / 6.88%，整句耗时中位数 390 / 186 ms | 已经分好句且主要追求听写速度时，建议保留原识别器 |
 | [16 次模拟插话](benchmarks/README.md#用户插话时能否让出话头) | 12/13 次预期打断、3/3 次附和得到相应信号，1 次误切无法评分。起声至暂停信号中位 273 ms | 可以试接可恢复的暂停。尚未测扬声器实际停声 |
 | [说完多久有稿](benchmarks/results/tables.md) | 15 条单段有效样本，停声至初稿中位 1.336 秒，P95 为 1.409 秒 | 等到初稿再回复的路径已超出 1 秒首声目标 |

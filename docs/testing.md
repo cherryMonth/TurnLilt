@@ -48,7 +48,7 @@ node --test tests/test_sillytavern.mjs tests/test_extension_ui.mjs
 
 ## 发布前检查
 
-构建工具可独立安装。建议在新环境安装生成的 wheel 后离开源码目录执行 `turnlilt --help` 和模型校验。源码分发包应含两个宿主适配器，Python wheel 应含演示网页、工作线程脚本、后端与转换器。
+构建工具可独立安装。建议在新环境安装生成的 wheel 后离开源码目录执行 `turnlilt --help` 和模型校验。源码分发包应含三种宿主的接入说明和实时基准，Python wheel 应含演示网页、工作线程脚本、后端与转换器。
 
 ```sh
 python -m pip install build

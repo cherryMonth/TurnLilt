@@ -1,0 +1,102 @@
+{
+  "suite": "game",
+  "repo_revision": "ba259499cf0ed21cc9146b7e3915ef69406aaa61",
+  "signature": "be11d429adb09b14fdde69682f17af544b5fe3ea31015e91982c099d8d919999",
+  "columns": [
+    "id",
+    "errors",
+    "drafts",
+    "first_ms",
+    "first_done_ms",
+    "latency"
+  ],
+  "inputs": [
+    {"id": "barge10-clean", "src": "barge10", "group": "clean", "kind": "barge", "lang": "zh", "pcm": "ecd506d9e24b285e3a42fccb8193d6d1744c3396ee71eea279f7a45ce0018a3d", "reference": "dc7f20ff3386dbec20744e8f2c40a8157dbbe5554de80220d1ee293c9f40bc2e", "on": 460.0, "off": 2920.0, "audio_ms": 4928.0, "units": 13},
+    {"id": "barge07-clean", "src": "barge07", "group": "clean", "kind": "barge", "lang": "zh", "pcm": "8fcb17d1d317c32ef9ff72793288e03d1d5fad2f653be45d9b0221bd0d1d7b8c", "reference": "5c62b0341669b420b2869e7fcef19e45cefcba1b51bb7ba4e5e04ebe752fad27", "on": 470.0, "off": 3980.0, "audio_ms": 6048.0, "units": 15},
+    {"id": "barge08-clean", "src": "barge08", "group": "clean", "kind": "barge", "lang": "zh", "pcm": "de9f1ba9696b1a1974a5ef146598d9bc470f00aa47a0168741e0e04c0d3f6327", "reference": "d91811e18ce13a651e8c219570a1ccef639547af227b3c1deb28702389335405", "on": 490.0, "off": 4370.0, "audio_ms": 6496.0, "units": 14},
+    {"id": "backchannel01-clean", "src": "backchannel01", "group": "clean", "kind": "backchannel", "lang": "zh", "pcm": "aaf1e034fd3b244e8704e11cc533e4dc40fe1cd8a336e243823f2c96a16f9993", "reference": "759201bacec9c926da85583e86329306ae3d634504ddc179371dd3de599fa40a", "on": 450.0, "off": 1620.0, "audio_ms": 3648.0, "units": 5},
+    {"id": "barge15-noisy", "src": "barge15", "group": "noisy", "kind": "barge", "lang": "mix", "pcm": "53f43805befbc6f9ff0c6521f5eb0f5e52763d49bc885d27790e5efc064fea48", "reference": "0ca8bdfcde11c0fe0fbb38db96b9adc7843ec3ac624b26a995c4559f2144b697", "on": 480.0, "off": 4680.0, "audio_ms": 6720.0, "units": 20},
+    {"id": "barge23-clean", "src": "barge23", "group": "clean", "kind": "barge", "lang": "en", "pcm": "581c5338b4a2ace14a8b8fe15321d2efcc55375bc8ed44e49c4fed67f62ef1a5", "reference": "bb683b2dd1fef13fec5a9f30de3bbecb01fc9b6e29969969f12a2898dda22ead", "on": 460.0, "off": 2770.0, "audio_ms": 4800.0, "units": 8},
+    {"id": "barge24-noisy", "src": "barge24", "group": "noisy", "kind": "barge", "lang": "en", "pcm": "aaddafbff46a7dc69afadebb246a099e59937ab058ccbbb4de048aeca7265e29", "reference": "e4d98667a359e96f96f4c7ba8c1d16076b29137ff58dfd38cd2d3fb1916ce2d2", "on": 450.0, "off": 4930.0, "audio_ms": 6944.0, "units": 9},
+    {"id": "backchannel05-clean", "src": "backchannel05", "group": "clean", "kind": "backchannel", "lang": "mix", "pcm": "bfd767fa3aa431b6a26d2722f0c5bc83ac05e33bc3442b7fe662899121848a72", "reference": "ef144b011637a33737f82945f27b89aac1ac771721e1a37e89a481a3507a5ef8", "on": 450.0, "off": 1640.0, "audio_ms": 3776.0, "units": 5},
+    {"id": "barge01-clean", "src": "barge01", "group": "clean", "kind": "barge", "lang": "zh", "pcm": "370e405e1ec175884db031d867612c8083daa81f2a01936244e6734cd20f912a", "reference": "fa0aec98fafdc85d1bc9ac774492a65a084d5637834dad22ab1dfa3eb61b4758", "on": 460.0, "off": 3590.0, "audio_ms": 5600.0, "units": 12},
+    {"id": "barge03-noisy", "src": "barge03", "group": "noisy", "kind": "barge", "lang": "zh", "pcm": "4b385234c9a218dbf9008bb5c0406efc5ee2cbb61f4534dd3dae5fd582280e56", "reference": "b1b35db113cb2173ed886467aa31ce7fcae57e224a1ae7a58dc4a447c456fe13", "on": 450.0, "off": 4130.0, "audio_ms": 6272.0, "units": 11},
+    {"id": "quiet05-clean", "src": "quiet05", "group": "clean", "kind": "quiet", "lang": "mix", "pcm": "dccfa271ab62bc1b4e2eb31a8fc80f3d9115da1718c078896d3bb505ddd07cb4", "reference": "71ee8f26a17266481cb9f18b5fe4a46d15cf79e051b7b17cedd3f3ab6e6d566b", "on": 460.0, "off": 3230.0, "audio_ms": 5376.0, "units": 16},
+    {"id": "barge14-clean", "src": "barge14", "group": "clean", "kind": "barge", "lang": "zh", "pcm": "a9a9b2484917bd6ecfb3f26b3221caa6d326f4e863fd72925af4eb04d79327a6", "reference": "e9a27de8c78d4282852b6c802ac0aeb1c80c7bbee7bec13f226391f0d31f8eec", "on": 460.0, "off": 4180.0, "audio_ms": 6368.0, "units": 14},
+    {"id": "barge20-noisy", "src": "barge20", "group": "noisy", "kind": "barge", "lang": "mix", "pcm": "c81bfe82e52f459fa3697aab77e7b24921e02769cdc9588f20d96c6e998e1881", "reference": "8dac77128283b8cf4eab8c1afd5be3fd7f7e16f11e3b6d998b0e2685a1e8a6bb", "on": 470.0, "off": 4130.0, "audio_ms": 6272.0, "units": 19},
+    {"id": "barge19-clean", "src": "barge19", "group": "clean", "kind": "barge", "lang": "mix", "pcm": "2628fdddd4f4b52b390e3ad44f5668a22ae301c49f10cb26cdd70135e7b384b6", "reference": "0b4ee695a5abc79b047fe5af20f88b42afa4f20b8882ec67b72078785282c8f2", "on": 450.0, "off": 3910.0, "audio_ms": 5920.0, "units": 14},
+    {"id": "barge02-clean", "src": "barge02", "group": "clean", "kind": "barge", "lang": "zh", "pcm": "11932622eaba98f1484527a9383bc879bf7877aff456c3e94a2b4284cb445f65", "reference": "70df1c697aece8faea2f81e8060d381d9ee6cfb7b9cef0a4add4369c17cec8ba", "on": 470.0, "off": 3130.0, "audio_ms": 5280.0, "units": 14},
+    {"id": "backchannel06-clean", "src": "backchannel06", "group": "clean", "kind": "backchannel", "lang": "en", "pcm": "96b4d627ece7317330e90ba883128bd8ce354258586f9e73cf50c9e7d115b794", "reference": "e6b1fc95a64cff2a0d1ac20885129b37225263689a03eb8d43bc7732c2adcbc6", "on": 460.0, "off": 1310.0, "audio_ms": 3296.0, "units": 3}
+  ],
+  "runs": {
+    "airi": {
+      "policy": "off",
+      "end_ms": 1200,
+      "resources": {"duration_s": 88.911, "tree_cpu_seconds": 12.172, "tree_cpu_pct_machine": 0.43, "rss_mean_mib": 369.3, "rss_peak_sample_mib": 369.5},
+      "rows": [
+        ["barge10-clean", 0, 1, 869.59, 1668.85, 1668.85],
+        ["barge07-clean", 3, 1, 887.82, 1749.89, 1749.89],
+        ["barge08-clean", 0, 1, 833.29, 1468.55, 1468.55],
+        ["backchannel01-clean", 1, 1, 847.15, 1459.52, 1459.52],
+        ["barge15-noisy", 0, 1, 816.19, 1306.05, 1306.05],
+        ["barge23-clean", 0, 1, 1031.27, 1687.53, 1687.53],
+        ["barge24-noisy", 0, 1, 1034.44, 1365.14, 1365.14],
+        ["backchannel05-clean", 0, 1, 847.52, 1545.67, 1545.67],
+        ["barge01-clean", 1, 1, 940.84, 1404.68, 1404.68],
+        ["barge03-noisy", 1, 1, 910.67, 1361.65, 1361.65],
+        ["quiet05-clean", 0, 1, 830.51, 1453.96, 1453.96],
+        ["barge14-clean", 2, 1, 931.51, 1395.33, 1395.33],
+        ["barge20-noisy", 0, 1, 1025.66, 1479.59, 1479.59],
+        ["barge19-clean", 7, 1, 2282.71, 1728.04, 1728.04],
+        ["barge02-clean", 0, 1, 860.0, 1565.31, 1565.31],
+        ["backchannel06-clean", 0, 1, 838.92, 1436.96, 1436.96]
+      ]
+    },
+    "olvt": {
+      "policy": "off",
+      "end_ms": 1120,
+      "resources": {"duration_s": 88.936, "tree_cpu_seconds": 34.391, "tree_cpu_pct_machine": 1.21, "rss_mean_mib": 434.1, "rss_peak_sample_mib": 435.3},
+      "rows": [
+        ["barge10-clean", 0, 1, null, 1560.96, 1560.96],
+        ["barge07-clean", 3, 1, null, 1636.28, 1636.28],
+        ["barge08-clean", 0, 1, null, 1506.46, 1506.46],
+        ["backchannel01-clean", 1, 1, null, 1405.09, 1405.09],
+        ["barge15-noisy", 4, 1, null, 1380.05, 1380.05],
+        ["barge23-clean", 0, 1, null, 1520.73, 1520.73],
+        ["barge24-noisy", 0, 1, null, 1413.9, 1413.9],
+        ["backchannel05-clean", 0, 1, null, 1368.46, 1368.46],
+        ["barge01-clean", 1, 1, null, 1371.23, 1371.23],
+        ["barge03-noisy", 0, 1, null, 1386.06, 1386.06],
+        ["quiet05-clean", 0, 1, null, 1385.59, 1385.59],
+        ["barge14-clean", 2, 1, null, 1435.29, 1435.29],
+        ["barge20-noisy", 10, 1, null, 1472.14, 1472.14],
+        ["barge19-clean", 1, 1, null, 1696.22, 1696.22],
+        ["barge02-clean", 2, 1, null, 1487.1, 1487.1],
+        ["backchannel06-clean", 0, 1, null, 1330.19, 1330.19]
+      ]
+    },
+    "x": {
+      "policy": "off",
+      "end_ms": 1088,
+      "resources": {"duration_s": 89.413, "tree_cpu_seconds": 349.688, "tree_cpu_pct_machine": 12.22, "rss_mean_mib": 437.8, "rss_peak_sample_mib": 463.5},
+      "rows": [
+        ["barge10-clean", 0, 1, 665.53, 1305.78, 1305.78],
+        ["barge07-clean", 3, 1, 692.56, 1405.52, 1405.52],
+        ["barge08-clean", 0, 1, 639.19, 1303.78, 1303.78],
+        ["backchannel01-clean", 1, 1, 963.95, 1359.82, 1359.82],
+        ["barge15-noisy", 1, 2, 576.05, -1836.05, 1308.39],
+        ["barge23-clean", 0, 1, 664.2, 1285.44, 1285.44],
+        ["barge24-noisy", 0, 1, 632.27, 1278.66, 1278.66],
+        ["backchannel05-clean", 0, 1, 936.35, 1329.41, 1329.41],
+        ["barge01-clean", 1, 1, 641.29, 1306.55, 1306.55],
+        ["barge03-noisy", 1, 1, 615.76, 1282.44, 1282.44],
+        ["quiet05-clean", 0, 1, 641.24, 1312.0, 1312.0],
+        ["barge14-clean", 2, 1, 634.64, 1336.66, 1336.66],
+        ["barge20-noisy", 0, 1, 622.23, 1316.43, 1316.43],
+        ["barge19-clean", 3, 1, 1376.21, 1349.86, 1349.86],
+        ["barge02-clean", 0, 1, 632.56, 1315.43, 1315.43],
+        ["backchannel06-clean", 0, 1, 918.42, 1281.23, 1281.23]
+      ]
+    }
+  }
+}
