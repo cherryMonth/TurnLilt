@@ -103,3 +103,26 @@ def test_cross_table_excludes_insertions_against_empty_references(tmp_path):
                                                   draft_edits=5, reference_units=0))
         (tmp_path / path.name).write_text(json.dumps(report))
     assert summarize(tmp_path) == summarize(folder)
+
+
+def test_humdial_reference_erratum_is_reflected_in_both_archives():
+    from benchmarks.quality import _summary
+
+    folder = Path(__file__).resolve().parents[1] / "benchmarks/results"
+    note = json.loads((folder / "humdial-pause-erratum.json").read_bytes())
+    paired_run = json.loads((folder / "paired-humdial.json").read_bytes())
+    review = json.loads((folder / "humdial-review.json").read_bytes())
+    assert note["new_corpus_sha256"] == paired_run["corpus_sha256"] == review["corpus_sha256"]
+    assert note["old_corpus_sha256"] != note["new_corpus_sha256"]
+    clipped = {r["id"]: r for r in paired_run["rows"]}
+    rows = {r["id"]: r for r in review["result"]["rows"]}
+    assert len(rows) == len(clipped) == 65
+    assert {r["id"] for r in note["cases"]} == {key for key, r in clipped.items() if r["kind"] == "pause"}
+    for change in note["cases"]:
+        row, other = rows[change["id"]], clipped[change["id"]]
+        assert change["old_units"] - change["units"] == (5 if row["lang"] == "zh" else 1)
+        assert change["units"] == row["reference_units"] == other["units"]
+        assert change["after"]["tl"] == row["draft_edits"] == other["tl"]["errors"]
+        assert change["after"]["sv"] == other["sv"]["errors"]
+        assert change["after"]["review"] == row["review_edits"]
+    assert _summary(list(rows.values())) == review["result"]["summary"]["overall"]

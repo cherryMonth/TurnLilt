@@ -68,12 +68,32 @@ def test_humdial_reads_pinned_pairs_and_clamps_crop_padding(dialogues):
         assert row["sha256"] == sha256(expected).hexdigest()
 
 
+def test_humdial_replaces_only_break_markers_in_references(dialogues):
+    paths, samples, _, annotations, _, resolve = dialogues
+    for index, text in [(0, "中[break]文[noise]"), (2, "[break]take a break[break]now[break]")]:
+        source = annotations[f"{paths[index]}.json"]
+        annotation = json.loads(source.read_bytes())
+        annotation["speech_segments"][0]["text"] = text
+        source.write_text(json.dumps(annotation), encoding="utf-8")
+
+    cases, read_pcm = compare.humdial(resolve)
+    chinese, english = cases[0], cases[4]
+    assert chinese["text"] == "中 文[noise]"
+    assert english["text"] == " take a break now "
+    assert compare.distance(chinese["text"], "中文[noise]", "zh")[0] == 0
+    assert compare.distance(english["text"], "take a break now", "en") == (0, 4)
+    for row in (chinese, english):
+        assert read_pcm(row) == samples[:5920 * 2]
+        assert row["sha256"] == sha256(read_pcm(row)).hexdigest()
+
+
 @pytest.mark.parametrize(
     "fault,message",
     [
         ("format", "Unexpected format or duration"),
         ("bounds", "Invalid segment"),
         ("empty", "Unscorable segment"),
+        ("break_only", "Unscorable segment"),
         ("too_long", "Unscorable segment"),
         ("count", "65-segment subset"),
     ],
@@ -88,6 +108,8 @@ def test_humdial_rejects_invalid_reference_input(dialogues, fault, message):
             part["xmax"] = 0.8
         elif fault == "empty":
             part["text"] = "，。"
+        elif fault == "break_only":
+            part["text"] = "[break] [break]"
         elif fault == "too_long":
             part["xmax"] = 26.1
             write_wav(audio, bytes(27 * 32000))
@@ -107,7 +129,7 @@ def test_paired_measurement_uses_same_pcm_warms_both_and_excludes_text(monkeypat
     sherpa.__version__ = "fixture-version"
     monkeypatch.setitem(sys.modules, "sherpa_onnx", sherpa)
     reference = "reference fixture phrase"
-    vtuber_text = "<|en|> adapter fixture phrase"
+    vtuber_text = "<|en|> adapter [break] fixture phrase"
 
     class Voice:
         async def __aenter__(self):
@@ -166,6 +188,7 @@ def test_paired_measurement_uses_same_pcm_warms_both_and_excludes_text(monkeypat
         assert set(row) == {"id", "kind", "lang", "variant", "units", "sv", "tl"}
         assert row["units"] == 3
         assert row["tl"]["errors"] == 0
+        assert row["sv"]["errors"] == 3
         assert row["sv"]["has_tag"] is True
         assert row["tl"]["has_tag"] is False
     serialized = json.dumps(report)

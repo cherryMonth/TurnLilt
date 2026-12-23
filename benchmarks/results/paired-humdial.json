@@ -1,5 +1,5 @@
 {
-  "corpus_sha256": "2f46e149061b3d2c094bee6f5de3b0ce8625d6ae2ff2344b66478905d369b87f",
+  "corpus_sha256": "543b7a9f81a7329a278a6ea45dedfc2af47710156223f7f59d9fded98f4358e1",
   "sherpa": "2.0.4",
   "model_sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
   "rows": [
@@ -518,14 +518,14 @@
       "kind": "pause",
       "lang": "zh",
       "variant": "public",
-      "units": 17,
+      "units": 12,
       "sv": {
-        "errors": 5,
+        "errors": 0,
         "ms": 162.798,
         "has_tag": false
       },
       "tl": {
-        "errors": 5,
+        "errors": 0,
         "ms": 338.789,
         "has_tag": false
       }
@@ -535,14 +535,14 @@
       "kind": "pause",
       "lang": "zh",
       "variant": "public",
-      "units": 19,
+      "units": 14,
       "tl": {
-        "errors": 5,
+        "errors": 0,
         "ms": 330.536,
         "has_tag": false
       },
       "sv": {
-        "errors": 5,
+        "errors": 0,
         "ms": 155.004,
         "has_tag": false
       }
@@ -552,14 +552,14 @@
       "kind": "pause",
       "lang": "en",
       "variant": "public",
-      "units": 11,
+      "units": 10,
       "tl": {
-        "errors": 1,
+        "errors": 0,
         "ms": 506.377,
         "has_tag": false
       },
       "sv": {
-        "errors": 1,
+        "errors": 0,
         "ms": 242.416,
         "has_tag": false
       }
@@ -1011,14 +1011,14 @@
       "kind": "pause",
       "lang": "zh",
       "variant": "public",
-      "units": 20,
+      "units": 15,
       "tl": {
-        "errors": 6,
+        "errors": 1,
         "ms": 460.291,
         "has_tag": false
       },
       "sv": {
-        "errors": 5,
+        "errors": 0,
         "ms": 225.297,
         "has_tag": false
       }
@@ -1028,14 +1028,14 @@
       "kind": "pause",
       "lang": "en",
       "variant": "public",
-      "units": 12,
+      "units": 11,
       "tl": {
-        "errors": 2,
+        "errors": 1,
         "ms": 553.965,
         "has_tag": false
       },
       "sv": {
-        "errors": 1,
+        "errors": 0,
         "ms": 285.103,
         "has_tag": false
       }
@@ -1108,5 +1108,6 @@
         "has_tag": false
       }
     }
-  ]
+  ],
+  "reference_correction": "humdial-pause-erratum.json"
 }

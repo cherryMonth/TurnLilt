@@ -1,0 +1,86 @@
+{
+  "old_corpus_sha256": "2f46e149061b3d2c094bee6f5de3b0ce8625d6ae2ff2344b66478905d369b87f",
+  "new_corpus_sha256": "543b7a9f81a7329a278a6ea45dedfc2af47710156223f7f59d9fded98f4358e1",
+  "cases": [
+    {
+      "id": "hd16-1",
+      "lang": "zh",
+      "before": {
+        "sv": 5,
+        "tl": 5,
+        "review": null
+      },
+      "after": {
+        "sv": 0,
+        "tl": 0,
+        "review": null
+      },
+      "old_units": 17,
+      "units": 12
+    },
+    {
+      "id": "hd17-1",
+      "lang": "zh",
+      "before": {
+        "sv": 5,
+        "tl": 5,
+        "review": null
+      },
+      "after": {
+        "sv": 0,
+        "tl": 0,
+        "review": null
+      },
+      "old_units": 19,
+      "units": 14
+    },
+    {
+      "id": "hd18-1",
+      "lang": "en",
+      "before": {
+        "sv": 1,
+        "tl": 1,
+        "review": null
+      },
+      "after": {
+        "sv": 0,
+        "tl": 0,
+        "review": null
+      },
+      "old_units": 11,
+      "units": 10
+    },
+    {
+      "id": "hd32-1",
+      "lang": "zh",
+      "before": {
+        "sv": 5,
+        "tl": 6,
+        "review": 6
+      },
+      "after": {
+        "sv": 0,
+        "tl": 1,
+        "review": 1
+      },
+      "old_units": 20,
+      "units": 15
+    },
+    {
+      "id": "hd33-1",
+      "lang": "en",
+      "before": {
+        "sv": 1,
+        "tl": 2,
+        "review": 1
+      },
+      "after": {
+        "sv": 0,
+        "tl": 1,
+        "review": 0
+      },
+      "old_units": 12,
+      "units": 11
+    }
+  ]
+}

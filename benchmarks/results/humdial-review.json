@@ -2,7 +2,7 @@
   "format": 1,
   "suite": "quality",
   "utc": "2026-12-23T12:53:42.494013+00:00",
-  "corpus_sha256": "2f46e149061b3d2c094bee6f5de3b0ce8625d6ae2ff2344b66478905d369b87f",
+  "corpus_sha256": "543b7a9f81a7329a278a6ea45dedfc2af47710156223f7f59d9fded98f4358e1",
   "environment": {
     "python": "3.13.11",
     "os": "Windows",
@@ -689,8 +689,8 @@
         "elapsed_ms": 360.12729996582493,
         "rtf": 0.08762221410360704,
         "http_status": 200,
-        "draft_edits": 5,
-        "draft_rate": 0.29411764705882354,
+        "draft_edits": 0,
+        "draft_rate": 0.0,
         "asr_score": 0.44248946992242405,
         "review_state": "skipped",
         "review_edits": null,
@@ -702,7 +702,7 @@
         "lang": "zh",
         "metric": "cer",
         "status": "ok",
-        "reference_units": 17,
+        "reference_units": 12,
         "cold_start": false
       },
       {
@@ -711,8 +711,8 @@
         "elapsed_ms": 341.12619998632,
         "rtf": 0.08528288254161971,
         "http_status": 200,
-        "draft_edits": 5,
-        "draft_rate": 0.2631578947368421,
+        "draft_edits": 0,
+        "draft_rate": 0.0,
         "asr_score": 0.5534713202739879,
         "review_state": "skipped",
         "review_edits": null,
@@ -724,7 +724,7 @@
         "lang": "zh",
         "metric": "cer",
         "status": "ok",
-        "reference_units": 19,
+        "reference_units": 14,
         "cold_start": false
       },
       {
@@ -733,8 +733,8 @@
         "elapsed_ms": 533.0862000118941,
         "rtf": 0.0768142652598664,
         "http_status": 200,
-        "draft_edits": 1,
-        "draft_rate": 0.09090909090909091,
+        "draft_edits": 0,
+        "draft_rate": 0.0,
         "asr_score": 0.48487526742678777,
         "review_state": "skipped",
         "review_edits": null,
@@ -746,7 +746,7 @@
         "lang": "en",
         "metric": "wer",
         "status": "ok",
-        "reference_units": 11,
+        "reference_units": 10,
         "cold_start": false
       },
       {
@@ -1327,12 +1327,12 @@
         "elapsed_ms": 2424.2019999655895,
         "rtf": 0.41941211072069023,
         "http_status": 200,
-        "draft_edits": 6,
-        "draft_rate": 0.3,
+        "draft_edits": 1,
+        "draft_rate": 0.06666666666666667,
         "asr_score": 0.4156171634294961,
         "review_state": "complete",
-        "review_edits": 6,
-        "review_rate": 0.3,
+        "review_edits": 1,
+        "review_rate": 0.06666666666666667,
         "id": "hd32-1",
         "source_id": "hd32",
         "kind": "pause",
@@ -1340,7 +1340,7 @@
         "lang": "zh",
         "metric": "cer",
         "status": "ok",
-        "reference_units": 20,
+        "reference_units": 15,
         "cold_start": false
       },
       {
@@ -1349,12 +1349,12 @@
         "elapsed_ms": 3156.193299975712,
         "rtf": 0.40989523376307946,
         "http_status": 200,
-        "draft_edits": 2,
-        "draft_rate": 0.16666666666666666,
+        "draft_edits": 1,
+        "draft_rate": 0.09090909090909091,
         "asr_score": 0.2195500026112935,
         "review_state": "complete",
-        "review_edits": 1,
-        "review_rate": 0.08333333333333333,
+        "review_edits": 0,
+        "review_rate": 0.0,
         "id": "hd33-1",
         "source_id": "hd33",
         "kind": "pause",
@@ -1362,7 +1362,7 @@
         "lang": "en",
         "metric": "wer",
         "status": "ok",
-        "reference_units": 12,
+        "reference_units": 11,
         "cold_start": false
       },
       {
@@ -1472,16 +1472,16 @@
         "metrics": {
           "cer": {
             "cases": 39,
-            "reference_units": 612,
-            "draft_edits": 21,
-            "draft_rate": 0.03431372549019608,
+            "reference_units": 597,
+            "draft_edits": 6,
+            "draft_rate": 0.010050251256281407,
             "paired": {
               "cases": 11,
-              "reference_units": 174,
-              "draft_edits": 11,
-              "draft_rate": 0.06321839080459771,
-              "review_edits": 7,
-              "review_rate": 0.040229885057471264
+              "reference_units": 169,
+              "draft_edits": 6,
+              "draft_rate": 0.03550295857988166,
+              "review_edits": 2,
+              "review_rate": 0.011834319526627219
             },
             "empty_reference": {
               "cases": 0,
@@ -1494,16 +1494,16 @@
           },
           "wer": {
             "cases": 26,
-            "reference_units": 278,
-            "draft_edits": 30,
-            "draft_rate": 0.1079136690647482,
+            "reference_units": 276,
+            "draft_edits": 28,
+            "draft_rate": 0.10144927536231885,
             "paired": {
               "cases": 21,
-              "reference_units": 232,
-              "draft_edits": 29,
-              "draft_rate": 0.125,
-              "review_edits": 7,
-              "review_rate": 0.03017241379310345
+              "reference_units": 231,
+              "draft_edits": 28,
+              "draft_rate": 0.12121212121212122,
+              "review_edits": 6,
+              "review_rate": 0.025974025974025976
             },
             "empty_reference": {
               "cases": 0,
@@ -1541,16 +1541,16 @@
           "metrics": {
             "cer": {
               "cases": 39,
-              "reference_units": 612,
-              "draft_edits": 21,
-              "draft_rate": 0.03431372549019608,
+              "reference_units": 597,
+              "draft_edits": 6,
+              "draft_rate": 0.010050251256281407,
               "paired": {
                 "cases": 11,
-                "reference_units": 174,
-                "draft_edits": 11,
-                "draft_rate": 0.06321839080459771,
-                "review_edits": 7,
-                "review_rate": 0.040229885057471264
+                "reference_units": 169,
+                "draft_edits": 6,
+                "draft_rate": 0.03550295857988166,
+                "review_edits": 2,
+                "review_rate": 0.011834319526627219
               },
               "empty_reference": {
                 "cases": 0,
@@ -1563,16 +1563,16 @@
             },
             "wer": {
               "cases": 26,
-              "reference_units": 278,
-              "draft_edits": 30,
-              "draft_rate": 0.1079136690647482,
+              "reference_units": 276,
+              "draft_edits": 28,
+              "draft_rate": 0.10144927536231885,
               "paired": {
                 "cases": 21,
-                "reference_units": 232,
-                "draft_edits": 29,
-                "draft_rate": 0.125,
-                "review_edits": 7,
-                "review_rate": 0.03017241379310345
+                "reference_units": 231,
+                "draft_edits": 28,
+                "draft_rate": 0.12121212121212122,
+                "review_edits": 6,
+                "review_rate": 0.025974025974025976
               },
               "empty_reference": {
                 "cases": 0,
@@ -1611,16 +1611,16 @@
           "metrics": {
             "cer": {
               "cases": 39,
-              "reference_units": 612,
-              "draft_edits": 21,
-              "draft_rate": 0.03431372549019608,
+              "reference_units": 597,
+              "draft_edits": 6,
+              "draft_rate": 0.010050251256281407,
               "paired": {
                 "cases": 11,
-                "reference_units": 174,
-                "draft_edits": 11,
-                "draft_rate": 0.06321839080459771,
-                "review_edits": 7,
-                "review_rate": 0.040229885057471264
+                "reference_units": 169,
+                "draft_edits": 6,
+                "draft_rate": 0.03550295857988166,
+                "review_edits": 2,
+                "review_rate": 0.011834319526627219
               },
               "empty_reference": {
                 "cases": 0,
@@ -1701,16 +1701,16 @@
             },
             "wer": {
               "cases": 26,
-              "reference_units": 278,
-              "draft_edits": 30,
-              "draft_rate": 0.1079136690647482,
+              "reference_units": 276,
+              "draft_edits": 28,
+              "draft_rate": 0.10144927536231885,
               "paired": {
                 "cases": 21,
-                "reference_units": 232,
-                "draft_edits": 29,
-                "draft_rate": 0.125,
-                "review_edits": 7,
-                "review_rate": 0.03017241379310345
+                "reference_units": 231,
+                "draft_edits": 28,
+                "draft_rate": 0.12121212121212122,
+                "review_edits": 6,
+                "review_rate": 0.025974025974025976
               },
               "empty_reference": {
                 "cases": 0,
@@ -1752,5 +1752,6 @@
     "sample_count": 335,
     "process_read_errors": 0,
     "tree_vram_mib": null
-  }
+  },
+  "reference_correction": "humdial-pause-erratum.json"
 }

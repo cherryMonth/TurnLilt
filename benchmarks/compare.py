@@ -68,11 +68,12 @@ def humdial(resolve):
                 raise ValueError(f"Invalid segment for sample {i}")
             pcm = frames[2 * max(0, start - 1920):2 * (end + 1920)]
             key = f"hd{i + 1:02d}-{j + 1}"
-            if not 0 < len(pcm) <= MAX_BYTES or not distance(part["text"], "", lang)[1]:
+            reference = part["text"].replace("[break]", " ")
+            if not 0 < len(pcm) <= MAX_BYTES or not distance(reference, "", lang)[1]:
                 raise ValueError(f"Unscorable segment: {key}")
             audio[key] = pcm
             cases.append(dict(id=key, kind=path.split("/")[2], lang=lang, variant="public",
-                              text=part["text"], sha256=sha256(pcm).hexdigest()))
+                              text=reference, sha256=sha256(pcm).hexdigest()))
     if len(cases) != 65 or len(set(paths)) != 35:
         raise ValueError("Expected the fixed 35-dialogue, 65-segment subset")
     return cases, lambda case: audio[case["id"]]
