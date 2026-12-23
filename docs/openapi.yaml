@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: TurnLilt
+  version: 1.0.0
+  description: Local single-user speech I/O. The live WebSocket protocol is documented in api.md.
+servers:
+  - url: http://127.0.0.1:17865
+security:
+  - bearer: []
+paths:
+  /v1/health:
+    get:
+      operationId: getHealth
+      summary: Check the server without loading models
+      responses:
+        '200':
+          description: Current status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [api, busy]
+                properties:
+                  api: {type: integer, const: 1}
+                  busy: {type: boolean}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/transcribe:
+    post:
+      operationId: transcribe
+      summary: Recognize one authorized utterance
+      parameters:
+        - in: header
+          name: X-TurnLilt-Consent
+          required: true
+          description: Supply only with explicit authorization to process this recording.
+          schema: {type: string, const: '1'}
+        - in: header
+          name: X-TurnLilt-Review
+          schema: {type: string, enum: ['off', auto, always], default: 'off'}
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+              description: Raw PCM16LE, mono 16000 Hz, even number of bytes, 26 seconds maximum.
+              minLength: 2
+              maxLength: 832000
+      responses:
+        '200':
+          description: A draft and a separate optional second pass
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Transcript'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/speech:
+    post:
+      operationId: synthesize
+      summary: Synthesize a local WAV without playing it
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: {type: string, minLength: 1, maxLength: 180}
+      responses:
+        '200':
+          description: Stereo PCM16 WAV at 48000 Hz
+          content:
+            audio/wav:
+              schema: {type: string, format: binary}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Transcript:
+      type: object
+      required: [draft, score, review, review_state]
+      properties:
+        draft: {type: string}
+        score: {type: [number, 'null'], minimum: 0, maximum: 1}
+        review: {type: [string, 'null']}
+        review_state: {type: string, enum: [skipped, complete, unavailable]}
+  responses:
+    Error:
+      description: Rejected request, occupied service or unavailable inference backend
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: {type: string}

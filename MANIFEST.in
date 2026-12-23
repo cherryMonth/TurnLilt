@@ -1,0 +1,5 @@
+include README.md LICENSE
+recursive-include docs *.md *.yaml
+recursive-include examples *.py
+recursive-include adapters *.md *.js *.py *.json
+recursive-include tests *.py *.mjs

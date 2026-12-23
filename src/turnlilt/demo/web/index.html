@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>听澜 TurnLilt · 本地语音</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/capture.js"></script>
+  <script defer src="/ui.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m2-12v4m3-6v8"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M4 6h15M4 12h8M4 18h6m3-1 3 3 6-8"/></symbol>
+    <symbol id="stop-icon" viewBox="0 0 24 24"><rect x="5" y="5" height="14" width="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 3h6m-10 3 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+  </svg>
+  <header>
+    <div class="shell bar">
+      <div class="brand"><span class="logo"><svg aria-hidden="true"><use href="#waves"/></svg></span>
+        <h1>听澜 <span lang="en">TurnLilt</span></h1></div>
+      <div class="network" id="connection" role="status">正在连接</div>
+      <button id="panic" type="button" hidden>全部停止</button>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="notice" role="alert" hidden></p>
+    <div class="layout">
+      <aside class="panel settings" aria-labelledby="source-title">
+        <div>
+          <h2 id="source-title"><svg aria-hidden="true"><use href="#person"/></svg>听写授权</h2>
+          <p id="consent-info">本次听写会转写麦克风听到的所有人声。请确认周围没有其他人。</p>
+          <label class="consent"><input id="consent" type="checkbox" aria-describedby="consent-info" autocomplete="off" disabled>我正独处，同意本次收音</label>
+        </div>
+        <hr>
+        <div>
+          <h2><svg aria-hidden="true"><use href="#tune"/></svg>听写设置</h2>
+          <div class="row option">
+            <label for="policy">句末复核</label>
+            <select id="policy">
+              <option value="auto" selected>按需 · 少漏检</option>
+              <option value="average">按需 · 省算力</option>
+              <option value="always">每句复核</option>
+              <option value="off">关闭复核</option>
+            </select>
+          </div>
+          <div class="row option">
+            <label for="interruption">打断时机</label>
+            <select id="interruption">
+              <option value="natural" selected>先暂停 · 短句续播</option>
+              <option value="words">压低后停 · 3 字词</option>
+              <option value="patient">压低后停 · 6 字词</option>
+              <option value="voice">人声触发停播</option>
+            </select>
+          </div>
+          <div class="row option">
+            <label for="end-ms">断句停顿</label>
+            <select id="end-ms">
+              <option value="512">较短 · 0.512 秒</option>
+              <option value="800">快速 · 0.8 秒</option>
+              <option value="960">适中 · 0.96 秒</option>
+              <option value="1024">日常 · 1.024 秒</option>
+              <option value="1088" selected title="先等 1.088 秒，语义未完再等 0.128 秒">均衡 · 1.088 秒</option>
+              <option value="1216">防抢话 · 1.216 秒</option>
+              <option value="2016">长口述 · 2.016 秒</option>
+            </select>
+          </div>
+          <div class="row option">
+            <label for="semantic">语义断句</label>
+            <input class="switch" id="semantic" type="checkbox" role="switch" aria-describedby="semantic-hint" checked>
+          </div>
+          <p class="hint" id="semantic-hint">判断话没说完时，再等约 0.128 秒。</p>
+          <p class="hint" id="barge-hint">听到人声先暂停，确认是简短附和后续播。</p>
+        </div>
+      </aside>
+      <div class="work">
+        <section class="panel transcription" aria-labelledby="trans-title">
+          <div class="row title-row">
+            <h2 id="trans-title"><svg aria-hidden="true"><use href="#mic"/></svg>语音听写</h2>
+            <div class="mic-meta"><span class="mic-badge" id="mic-state">麦克风关闭</span><time id="clock">00:00</time><span id="limit"> / 01:30</span></div>
+          </div>
+          <div class="recorder">
+            <div class="meter" aria-hidden="true"><div id="bars"></div></div>
+            <div class="recorder-actions">
+              <button class="primary" type="button" id="listen" disabled><svg aria-hidden="true"><use href="#mic"/></svg>开始听写</button>
+              <button type="button" id="stop" disabled><svg aria-hidden="true"><use href="#stop-icon"/></svg>停止</button>
+            </div>
+          </div>
+          <div class="row summary">
+            <div id="status" role="status">请确认独处后再开始听写。</div>
+            <button class="link" id="clear" type="button" disabled><svg aria-hidden="true"><use href="#bin"/></svg>清空两稿</button>
+          </div>
+          <div class="manuscripts">
+            <div class="column">
+              <h3><svg aria-hidden="true"><use href="#list"/></svg>实时稿<span id="draft-state"></span></h3>
+              <div id="draft" class="transcript" tabindex="0" aria-label="实时听写内容" data-empty="说话后，这里会逐步显示文字。"></div>
+            </div>
+            <div class="column">
+              <h3><svg aria-hidden="true"><use href="#check"/></svg>复核稿<span id="review-state"></span></h3>
+              <div id="review-text" class="transcript" tabindex="0" aria-label="句末复核内容" data-empty="按句显示复核结果，保留实时稿。"></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel playback" aria-labelledby="audio-title">
+          <div class="row title-row">
+            <h2 id="audio-title"><svg aria-hidden="true"><use href="#headphones"/></svg>语音试听</h2>
+            <span class="model">MOSS</span>
+          </div>
+          <div class="field">
+            <textarea id="tts-text" maxlength="180" rows="2" aria-label="合成语音文本" placeholder="输入想听的中文或英文"></textarea>
+            <span id="count"></span>
+          </div>
+          <div class="audio-controls">
+            <div class="row sound-source">
+              <button id="tts" type="button" class="tint" disabled>合成语音</button>
+              <button id="demo" type="button" disabled>本地测试音</button>
+            </div>
+            <span id="audio-status" role="status">备好后手动播放</span>
+            <div class="row player">
+              <button id="play" class="primary" type="button" disabled><svg aria-hidden="true"><use href="#play-icon"/></svg><span id="play-label">播放</span></button>
+              <button id="cancel" type="button" disabled>取消</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <svg aria-hidden="true"><use href="#shield"/></svg>
+      <span>音频在本机处理。每次听写最长 90 秒，页面隐藏时自动停止。切换窗口前请先停止。</span>
+      <span class="escape"><kbd>Esc</kbd> 停止录音和播放</span>
+    </footer>
+  </main>
+</body>
+</html>

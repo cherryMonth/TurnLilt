@@ -1,0 +1,10 @@
+{
+  "display_name": "听澜 · TurnLilt",
+  "loading_order": 20,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "TurnLilt contributors",
+  "version": "0.1.0",
+  "auto_update": false
+}
