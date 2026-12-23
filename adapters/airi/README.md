@@ -1,0 +1,46 @@
+# 在 AIRI 使用本机听澜
+
+通过 AIRI 的两个 OpenAI Compatible 音频提供方接入。AIRI 采集和分段，听澜把一段 WAV 转成文字，也可以把文字合成完整 WAV。两项可以独立选择。聊天、人设、播放、暂停、恢复和取消由 AIRI 负责。
+
+## 1. 启动本地服务
+
+先按[模型准备](../../docs/models.md)配置 `TURNLILT_MODELS`。转写使用 X-ASR。需要发声时还要安装 `.[tts]` 并准备 MOSS-TTS-Nano。
+
+```powershell
+python -m turnlilt.backends check xasr
+python -m turnlilt airi --origin http://localhost:5173
+```
+
+上例适用于从该地址打开的本地 AIRI 网页，端口和主机名须与地址栏一致。纯本机原生请求没有 Origin 时可直接运行 `python -m turnlilt airi`。若从文件加载的桌面端发送 `Origin: null`，可在仅信任本机环境时改用 `python -m turnlilt airi --desktop-file-origin`。这会允许持有专用令牌的其他不透明来源，无法仅凭 null 识别 AIRI。普通服务不接受该选项。不要打开通配来源或把监听地址改到公网。
+
+服务仅绑定 127.0.0.1。交互终端显示一枚仅本次有效的本地令牌。只把它填入对应的本机音频提供方，勿复用聊天服务的 API Key，勿截图分享。无人值守启动由本机进程管理器注入 `TURNLILT_AIRI_TOKEN`，与普通服务的令牌独立。Ctrl+C 终止服务。重新启动后更新 AIRI 保存的令牌。
+
+## 2. 在设置里填入
+
+打开 Settings → Providers，分别选择 Transcription 和 Speech 下的 OpenAI Compatible。先设置本机地址，再输入本次令牌。保存后在 Modules → Hearing 和 Speech 里选择对应的提供方。只接入转写时跳过发声配置。
+
+| 字段 | 听写 | 发声 |
+| --- | --- | --- |
+| Base URL | `http://127.0.0.1:17866/v1/` | 同左，保留末尾斜线 |
+| API Key | 本次本地令牌 | 同左 |
+| Model | 手填 `turnlilt` | `turnlilt-tts` |
+| 其他 | 不需要指定语言 | Voice 填 `alloy`，Speed 选 1，格式留空或 WAV |
+
+转写的兼容提供方允许手填模型。AIRI 的默认值 `whisper-1` 和 `tts-1` 也作为本地别名接受。语音只有本地模型自带的一种音色，`alloy` 只是兼容字段。不会调用外部语音 API。可在 Speech 的试听区先测试一句短文本。
+
+**录音许可交给 AIRI 管理。** 仅在本人授权的单人输入中打开麦克风。启动专用服务即允许该授权宿主以本地令牌提交已获许可的单段录音，听澜不自行采集。AIRI 自身可能把文字用于聊天、改写、意图判断或记录。做本地转写对照时关闭其语义裁决、文本改写和自动提交，确认宿主的数据流向。撤回时停止 AIRI 收音并作废旧请求和旧播放。
+
+## 3. 支持边界
+
+| 路径 | 输入与结果 |
+| --- | --- |
+| `GET /v1/models` | 列出两个本机模型标识 |
+| `POST /v1/audio/transcriptions` | 有 Content-Length 的 multipart 表单。字段 model、file，文件为 16 kHz 单声道 PCM16 WAV，最长 26 秒。返回 JSON 的 text 字段。关闭二次复核 |
+| `POST /v1/audio/speech` | JSON 的 model、input 和 voice，最多 180 字符，返回 48 kHz 双声道 WAV |
+| `GET /v1/health` | 本机令牌验证及忙闲状态 |
+
+所有请求都使用 Bearer 认证。服务只允许一项推理在途，忙时返回 409。AIRI 的 verbose_json 路径使用 text 回退，没有伪造分段、时间戳或置信度。可接受 language、temperature、prompt 字段，本地固定模型不会使用这些提示。没有自动改用其他服务。普通 `turnlilt serve` 和专用 `turnlilt airi` 的路由分开，避免改变其他宿主的授权协议。
+
+这条路径按 AIRI v0.16.2 的[转写提供方](https://github.com/moeru-ai/airi/blob/v0.16.2/packages/provider-inference/src/providers/cloud/openai-audio/index.ts#L234-L270)、[Hearing 的 WAV 编码](https://github.com/moeru-ai/airi/blob/v0.16.2/packages/stage-ui/src/stores/modules/hearing.ts)、[语音配置](https://github.com/moeru-ai/airi/blob/v0.16.2/packages/stage-pages/src/pages/settings/providers/speech/openai-compatible-audio-speech.vue)与 [xsAI 表单](https://github.com/moeru-ai/xsai/blob/v0.5.1/packages/generate-transcription/src/index.ts)实现。AIRI 这一提供方只在段末发文件，不会收到听澜的增量字幕、自然打断和暂停事件。接这些事件须另用[实时协议](../../docs/api.md#websocket)。
+
+[协议检查](../../tests/test_airi.py)覆盖分离的路由、输入格式、限长与并发。[本机联测](../../tests/test_airi_host.py)以 Node 的 File 和 FormData 模拟宿主，通过回环 HTTP 调用真实模型。它不覆盖 AIRI 桌面界面、真实设备、宿主播放与系统权限。

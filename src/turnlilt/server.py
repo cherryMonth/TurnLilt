@@ -39,11 +39,16 @@ def create_app(
     origin: str | None = None,
     backend: VoiceBackend | None = None,
     stream_factory=Connection,
+    airi: bool = False,
 ) -> web.Application:
     """Use only with a listener bound to 127.0.0.1. No request or transcript logs."""
     if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
         raise ValueError("Expected a random local token of 32 to 128 URL-safe characters")
-    if origin is not None:
+    if type(airi) is not bool:
+        raise ValueError("Expected a boolean AIRI mode")
+    # Packaged Electron renderers may serialize their file origin as "null".
+    # Only a separately enabled AIRI listener can opt into that origin.
+    if origin is not None and not (airi and origin == "null"):
         check_origin(origin)
     backend = backend if backend is not None else LocalVoice()
     busy = asyncio.Lock()
@@ -69,7 +74,7 @@ def create_app(
                     "Authorization, Content-Type, X-TurnLilt-Consent, X-TurnLilt-Review"
                 ),
             })
-        if request.path != "/v1/stream":
+        if airi or request.path != "/v1/stream":
             auth = request.headers.get("Authorization", "")
             if not auth.startswith("Bearer ") or not allowed(auth[7:]):
                 return error("unauthorized", 401)
@@ -180,6 +185,11 @@ def create_app(
     app.on_shutdown.append(shutdown)
     app.on_cleanup.append(cleanup)
     app.router.add_get("/v1/health", health)
+    if airi:
+        from .airi import register
+
+        register(app, backend, busy)
+        return app
     app.router.add_post("/v1/transcribe", transcribe)
     app.router.add_post("/v1/speech", speech)
     app.router.add_get("/v1/stream", stream, allow_head=False)
