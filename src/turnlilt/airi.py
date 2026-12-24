@@ -42,6 +42,21 @@ def _pcm(data: bytes) -> bytes:
         return pcm
 
 
+def _pcm24(data: bytes) -> bytes:
+    """Convert local 48 kHz stereo WAV to AIRI's 24 kHz mono PCM16 form."""
+    with wave.open(io.BytesIO(data), "rb") as audio:
+        if (audio.getnchannels(), audio.getsampwidth(), audio.getframerate(),
+                audio.getcomptype()) != (2, 2, 48000, "NONE"):
+            raise ValueError("expected local 48 kHz stereo PCM16")
+        raw = audio.readframes(audio.getnframes())
+    samples = memoryview(raw).cast("h")
+    out = bytearray()
+    for index in range(0, len(samples) - 3, 4):
+        value = (int(samples[index]) + int(samples[index + 1])) // 2
+        out.extend(struct.pack("<h", value))
+    return bytes(out)
+
+
 async def _read_clip(request: web.Request) -> bytes:
     # request.post() would spool uploaded files to disk. Read bounded parts in memory.
     reader = await request.multipart()
@@ -118,13 +133,20 @@ def register(
         text = body.get("input")
         if not isinstance(text, str) or not any(c.isalnum() for c in text) or len(text) > 180:
             return _error("invalid_text", 400)
-        if (body.get("response_format", "wav") != "wav" or body.get("voice", "alloy") != "alloy"
+        response_format = body.get("response_format", "wav")
+        if response_format not in ("wav", "pcm"):
+            return _error("unsupported_speech_format", 400)
+        if (body.get("voice", "alloy") != "alloy"
                 or body.get("speed", 1) != 1 or isinstance(body.get("speed"), bool)):
             return _error("expected_alloy_wav_speed_1", 400)
         if speech_busy.locked():
             return _error("busy", 409)
         async with speech_busy:
             audio = await speech_backend.synthesize(text)
+        if response_format == "pcm":
+            return web.Response(body=_pcm24(audio), content_type="audio/pcm",
+                                headers={"X-TurnLilt-Sample-Rate": "24000",
+                                         "X-TurnLilt-Channels": "1"})
         return web.Response(body=audio, content_type="audio/wav")
 
     app.router.add_get("/v1/models", models)

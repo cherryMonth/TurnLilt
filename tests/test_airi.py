@@ -131,6 +131,25 @@ def test_airi_audio_validation_before_inference():
     asyncio.run(check())
 
 
+def test_airi_pcm_speech_format_is_24khz_mono():
+    async def check():
+        token = secrets.token_urlsafe()
+        voice = Voice()
+        voice.synthesize = lambda text: asyncio.sleep(0, result=recording(bytes(32), 48000, 2))
+        headers = {"Authorization": "Bearer " + token}
+        async with TestClient(TestServer(create_app(token, airi=True, backend=voice))) as c:
+            response = await c.post(TTS, headers=headers, json={
+                "model": "turnlilt-tts", "input": "你好", "response_format": "pcm",
+            })
+            assert response.status == 200
+            assert response.content_type == "audio/pcm"
+            assert response.headers["X-TurnLilt-Sample-Rate"] == "24000"
+            assert response.headers["X-TurnLilt-Channels"] == "1"
+            assert len(await response.read()) == 8
+
+    asyncio.run(check())
+
+
 def test_airi_keeps_listening_during_synthesis(monkeypatch):
     from turnlilt import server
 

@@ -76,6 +76,18 @@ test('speech helper uses AIRI OpenAI-compatible WAV fields', async () => {
   assert.equal(turnLiltCapabilities.speech.streamOutput, false)
 })
 
+test('speech helper can request AIRI-compatible PCM output', async () => {
+  let request
+  await generateTurnLiltSpeech({
+    token: 'local-test-token', input: '你好', responseFormat: 'pcm',
+    fetchImpl: async (_url, options) => {
+      request = JSON.parse(options.body)
+      return { ok: true, arrayBuffer: async () => new ArrayBuffer(0) }
+    },
+  })
+  assert.equal(request.response_format, 'pcm')
+})
+
 test('keeps noisy self-correction as replacement snapshots and exposes interruption', async () => {
   let socket
   const interruptions = []

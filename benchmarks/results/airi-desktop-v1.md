@@ -16,10 +16,13 @@
 | `GET /v1/health` | 通过 | HTTP 200，`busy=false` |
 | `GET /v1/models` | 通过 | 返回 `turnlilt` 与 `turnlilt-tts` |
 | `POST /v1/audio/transcriptions` | 通过 | HTTP 200，单段本地样本约 6.94 s |
-| `POST /v1/audio/speech` | 通过 | HTTP 200，约 1.32 s，307244 字节 RIFF/WAVE |
+| `POST /v1/audio/speech` WAV | 通过 | HTTP 200，约 1.32 s，307244 字节 RIFF/WAVE |
+| `POST /v1/audio/speech` PCM | 通过 | HTTP 200，约 7.94 s，76800 字节，24 kHz 单声道，格式为 `audio/pcm` |
 | AIRI 原生 WebSocket 桥 | 通过 | Node 回归 4/4，包含替换快照、显式 finish、取消、打断回调 |
 
 TTS 第一次请求暴露了本机缺少 `sentencepiece` 的依赖缺口，补齐 `sentencepiece==0.2.3` 后再次请求通过。正式部署应把该依赖列入安装检查，不能把首次 503 当作模型失败。
+
+PCM 请求是在重新启动服务后的冷启动中测得，WAV 数值来自已预热实例，不能直接当作格式间的延迟对比。
 
 ## 未覆盖
 

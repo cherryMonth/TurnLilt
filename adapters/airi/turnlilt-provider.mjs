@@ -162,6 +162,7 @@ export async function generateTurnLiltSpeech({
   model = 'turnlilt-tts',
   voice = 'alloy',
   speed = 1,
+  responseFormat = 'wav',
   signal,
   fetchImpl = fetch,
 }) {
@@ -175,7 +176,7 @@ export async function generateTurnLiltSpeech({
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ model, input, voice, speed, response_format: 'wav' }),
+    body: JSON.stringify({ model, input, voice, speed, response_format: responseFormat }),
   })
   if (!response.ok) throw new Error(`TurnLilt speech failed: ${response.status}`)
   return response.arrayBuffer()
