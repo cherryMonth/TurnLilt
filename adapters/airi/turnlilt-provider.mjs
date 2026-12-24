@@ -49,6 +49,7 @@ export function createTurnLiltTranscription({
   model = 'turnlilt',
   interruption = 'natural',
   paddingMs = 800,
+  onInterruption,
   webSocketFactory = url => new WebSocket(url),
 }) {
   if (!(inputAudioStream instanceof ReadableStream)) throw new TypeError('inputAudioStream is required')
@@ -76,6 +77,12 @@ export function createTurnLiltTranscription({
         if (value.event === 'draft') {
           finalText = value.text || ''
           controller.enqueue(snapshot(finalText, true, value.turn ?? currentTurn))
+          return
+        }
+        if (value.event === 'interrupt') {
+          if (typeof onInterruption === 'function') {
+            onInterruption({ turn: value.turn ?? currentTurn, cause: value.cause || 'turnlilt' })
+          }
           return
         }
         if (value.event === 'authorized') currentTurn = value.turn ?? currentTurn + 1

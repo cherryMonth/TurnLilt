@@ -75,3 +75,29 @@ test('speech helper uses AIRI OpenAI-compatible WAV fields', async () => {
   })
   assert.equal(turnLiltCapabilities.speech.streamOutput, false)
 })
+
+test('keeps noisy self-correction as replacement snapshots and exposes interruption', async () => {
+  let socket
+  const interruptions = []
+  const result = createTurnLiltTranscription({
+    token: 'local-test-token',
+    onInterruption: value => interruptions.push(value),
+    inputAudioStream: new ReadableStream({ start(controller) { controller.close(); } }),
+    webSocketFactory: () => (socket = new FakeSocket()),
+  })
+  const reader = result.fullStream.getReader()
+  await socket.emit('open')
+  await socket.emit('message', JSON.stringify({ event: 'ready' }))
+  await socket.emit('message', JSON.stringify({ event: 'listen' }))
+  await socket.emit('message', JSON.stringify({ event: 'authorized', turn: 2 }))
+  await socket.emit('message', JSON.stringify({ event: 'live', turn: 2, text: '打开窗' }))
+  await socket.emit('message', JSON.stringify({ event: 'live', turn: 2, text: '打开窗户' }))
+  await socket.emit('message', JSON.stringify({ event: 'interrupt', turn: 2, cause: 'barge-in' }))
+  await socket.emit('message', JSON.stringify({ event: 'draft', turn: 2, text: '打开窗帘' }))
+  const values = [await reader.read(), await reader.read(), await reader.read()]
+  assert.deepEqual(values.map(item => item.value.text), ['打开窗', '打开窗户', '打开窗帘'])
+  assert.deepEqual(values.map(item => item.value.isFinal), [false, false, true])
+  assert.deepEqual(interruptions, [{ turn: 2, cause: 'barge-in' }])
+  await socket.emit('message', JSON.stringify({ event: 'stopped' }))
+  await result.text
+})
