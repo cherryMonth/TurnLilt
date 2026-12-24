@@ -5,7 +5,7 @@ import asyncio
 import threading
 import time
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from aiohttp import WSMsgType
@@ -25,6 +25,7 @@ class _Attempt:
     starting: bool = False
     listening: bool = False
     received_bytes: int = 0
+    finished: asyncio.Event = field(default_factory=asyncio.Event)
 
 
 class Connection:
@@ -96,7 +97,31 @@ class Connection:
             return
         if event["event"] == "interrupt":
             self._playing = False
+        if event["event"] == "end":
+            attempt.finished.set()
         await self.ws.send_json(event)
+
+    async def _finish_input(self, padding_ms=800):
+        """Flush one externally delimited input without closing the WebSocket."""
+        attempt = self._attempt
+        if attempt is None or not attempt.listening or attempt.session is None:
+            raise PermissionError("Not listening")
+        if type(padding_ms) is not int or not 0 <= padding_ms <= 2_000:
+            raise ValueError("Invalid finish padding")
+        # AIRI's native provider owns the speech boundary. Tail silence is only
+        # a decoder flush for the local VAD, never a second recording.
+        packet = bytes(1_024)
+        for _ in range((padding_ms + 31) // 32):
+            if self._attempt is not attempt or self.ws.closed:
+                return
+            await attempt.session.push(packet)
+            await asyncio.sleep(0)
+        try:
+            await asyncio.wait_for(attempt.finished.wait(), 3)
+        except TimeoutError:
+            pass
+        await self._stop()
+        await self._send("stopped")
 
     async def _setup(self, attempt, *, prepare_only):
         try:
@@ -183,6 +208,9 @@ class Connection:
 
     async def _handle(self, message):
         op = message.get("op")
+        if op == "finish":
+            await self._finish_input(message.get("padding_ms", 800))
+            return
         if op == "stop":
             await self._stop()
             return await self._send("stopped")

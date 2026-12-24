@@ -80,6 +80,7 @@ PCM 不带 WAV 头。不要直接提交 WebM、Opus 或浮点数组。宿主须�
 - `policy` 默认 `auto`，可选 `off`、`always`、`average`。流式默认语义断句，可设 `semantic:false`。推荐 `end_ms` 为 1088、1216 或 2016。打断策略建议使用 `natural`，亦可选 `voice`、`words` 和 `patient`。
 - 播放开始时发 `{"op":"bot","playing":true}`。暂时让出话头期间仍保留播放上下文。播放结束或彻底丢弃后发 `{"op":"bot","playing":false}`。
 - 发 `{"op":"tts","text":"你好。"}` 获得一个完整 WAV 二进制帧或 `tts-error`。同时只允许一个合成任务。可用 `warm-tts` 预热。发 `{"op":"cancel"}` 获得 `cancelled`，取消合成并清除播放标记，宿主同时停止自己的播放器。
+- 发 `{"op":"finish","padding_ms":800}` 结束当前由宿主划定的收音输入。服务在内存中补有限尾部静音，等待当前 `draft` 和 `end` 事件后发送 `stopped`，随后仍可在同一连接上重新 `start`。AIRI 原生流式桥接使用这个操作，避免把 AIRI 已经做过的断句再拼成另一条稿。
 - 发 `{"op":"stop"}` 获得 `stopped`，停止整次听写、在途复核和合成。它是撤销操作。等待成稿时请继续发送真实的尾部静音，不能以 stop 代替断句。客户端隐藏、换人、换聊天、撤销授权或断线时立即关闭采集并作废旧结果。
 
 | 服务端事件 | 宿主建议 |

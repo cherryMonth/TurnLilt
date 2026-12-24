@@ -8,7 +8,7 @@
 
 | 需要解决的问题 | 建议入口 | 当前能力 |
 | --- | --- | --- |
-| AIRI 本地听写和发声 | [AIRI 音频适配器](adapters/airi/README.md) | 使用两个 OpenAI Compatible 提供方接整句 WAV，AIRI 负责分段与播放 |
+| AIRI 本地听写和发声 | [AIRI 音频适配器](adapters/airi/README.md) | 支持 OpenAI Compatible 整句 WAV，也提供 AIRI 原生 PCM 流式转写桥接。AIRI 负责录音、播放和角色控制 |
 | 录完一句，填进输入框 | [SillyTavern 扩展](adapters/sillytavern/README.md) | 录音结束后追加草稿，用户自己发送 |
 | 已有分句器，只需返回文字 | [Open-LLM-VTuber 适配器](adapters/open-llm-vtuber/README.md) 或 [HTTP](docs/api.md#http) | 单段最多 26 秒。先看下方对照再决定是否替换 |
 | 播报时允许插话、附和与改口 | [实时协议](docs/api.md#websocket) | 连续送入 PCM，接收字幕、话轮与播放控制事件。需自行接线到播放器 |
