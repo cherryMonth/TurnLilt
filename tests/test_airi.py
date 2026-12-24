@@ -70,7 +70,7 @@ def test_airi_isolated_from_the_standard_api():
             async with TestClient(TestServer(app)) as c:
                 assert (await c.get("/v1/models")).status == 401
                 assert (await c.post(ASR, data=form())).status == 401
-                assert (await c.get("/v1/stream", headers=headers)).status == 404
+                assert (await c.get("/v1/stream", headers=headers)).status == 400
                 assert (await c.post("/v1/transcribe", headers=headers)).status == 404
                 assert (await c.options(ASR, headers={"Origin": denied})).status == 403
                 if allowed:
@@ -214,5 +214,31 @@ def test_airi_injected_backend_shares_one_slot_and_releases_it():
             r = await c.post(TTS, json=body, headers=headers)
             assert r.content_type == "audio/wav" and await r.read() == b"RIFF"
             assert len(voice.calls) == 2
+
+    asyncio.run(check())
+
+
+def test_airi_native_websocket_uses_first_frame_auth():
+    async def check():
+        token = secrets.token_urlsafe()
+        voice = Voice()
+
+        class NativeStream:
+            def __init__(self, ws):
+                self.ws = ws
+
+            async def run(self):
+                await self.ws.send_json({"event": "ready"})
+                await self.ws.receive()
+
+            async def shutdown(self):
+                pass
+
+        async with TestClient(TestServer(create_app(
+                token, airi=True, origin="null", backend=voice, stream_factory=NativeStream))) as c:
+            ws = await c.ws_connect("/v1/stream", headers={"Origin": "null"})
+            await ws.send_json({"op": "auth", "token": token})
+            assert (await ws.receive_json()) == {"event": "ready"}
+            await ws.close()
 
     asyncio.run(check())

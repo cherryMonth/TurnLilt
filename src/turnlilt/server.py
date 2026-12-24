@@ -79,7 +79,14 @@ def create_app(
                     "Authorization, Content-Type, X-TurnLilt-Consent, X-TurnLilt-Review"
                 ),
             })
-        if airi or request.path != "/v1/stream":
+        # Browser WebSockets cannot set an Authorization header. The AIRI
+        # stream authenticates with its first JSON frame instead, while all
+        # HTTP audio routes keep the normal Bearer-header check.
+        ws_frame_auth = (
+            airi and request.path == "/v1/stream"
+            and request.headers.get("Upgrade", "").lower() == "websocket"
+        )
+        if not ws_frame_auth and (airi or request.path != "/v1/stream"):
             auth = request.headers.get("Authorization", "")
             if not auth.startswith("Bearer ") or not allowed(auth[7:]):
                 return error("unauthorized", 401)
@@ -198,6 +205,7 @@ def create_app(
         from .airi import register
 
         register(app, backend, busy, speech_backend, speech_busy)
+        app.router.add_get("/v1/stream", stream, allow_head=False)
         return app
     app.router.add_post("/v1/transcribe", transcribe)
     app.router.add_post("/v1/speech", speech)

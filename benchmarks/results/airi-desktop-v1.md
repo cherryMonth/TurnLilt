@@ -20,6 +20,8 @@
 | `POST /v1/audio/speech` PCM | 通过 | HTTP 200，约 7.94 s，76800 字节，24 kHz 单声道，格式为 `audio/pcm` |
 | AIRI 原生 WebSocket 桥 | 通过 | Node 回归 4/4，包含替换快照、显式 finish、取消、打断回调 |
 
+在独立 AIRI 实例的同一回环服务上又做了一次原生桥实测。Node 适配器回放 `barge15-noisy` 收到 5 个替换快照，其中 3 个是最终稿。直接用 AIRI 的 `playing=true` 信号回放 `barge01-noisy`，收到 1 次 `interrupt`。`barge15-noisy` 的非播放改口回放收到 2 个 draft，最终结果仍由最后一个替换快照给出。测试输出只保留事件计数和文本长度哈希。
+
 TTS 第一次请求暴露了本机缺少 `sentencepiece` 的依赖缺口，补齐 `sentencepiece==0.2.3` 后再次请求通过。正式部署应把该依赖列入安装检查，不能把首次 503 当作模型失败。
 
 PCM 请求是在重新启动服务后的冷启动中测得，WAV 数值来自已预热实例，不能直接当作格式间的延迟对比。
